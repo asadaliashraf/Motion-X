@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "last_updated": "2026-02-24T11:33:39.420545",
+  "total_corrections": 3,
+  "corrections": [
+    {
+      "ai_suggested_code": "MAP2",
+      "ai_confidence": 0.9,
+      "correct_code": "FFLD",
+      "movement_description": "The worker performs a repetitive sock packaging operation. This involves several steps: first, folding a white paper band with both hands. Then, picking up a stack of white socks with two hands and placing them on the work surface. Next, the worker picks up a small tag with one hand and uses a tagging gun to attach it to the stack of socks. Finally, the folded paper band is wrapped around the tagged stack of socks using both hands, and the completed bundle is lifted and placed aside.",
+      "hand_usage": "both hands",
+      "duration": 19.831,
+      "timestamp": "2026-02-08T06:59:58.177000",
+      "video_name": "E:\\GSD Analyzer version 2\\backend\\uploads\\308051ad-c6cd-4ca0-a60b-a27ef357d03f.mp4",
+      "feature_hash": "20cb05013c79"
+    },
+    {
+      "ai_suggested_code": "FFLD",
+      "ai_confidence": 0.9,
+      "correct_code": "GP2H",
+      "movement_description": "The worker first uses both hands to fold and manipulate a long white strip, likely a band for the socks. Then, they pick up a stack of pre-folded white socks with both hands. Subsequently, the worker picks up a small white tag with their right hand, followed by picking up a green tagging gun. Finally, they position the tag and the gun on the stack of socks and operate the gun to attach the tag.",
+      "hand_usage": "both hands",
+      "duration": 5.633,
+      "timestamp": "2026-02-24T11:33:21.429196",
+      "video_name": "E:\\GSD Analyzer version 2\\backend\\uploads\\d0307865-4562-474d-ade5-40302e404efa.mp4",
+      "feature_hash": "d3ab53c84170"
+    },
+    {
+      "ai_suggested_code": "APSH",
+      "ai_confidence": 0.9,
+      "correct_code": "GP1E",
+      "movement_description": "The worker performs a sequence of actions to package socks. Initially, the right hand adjusts a pre-existing paper band on a stack of socks. Following this, the left hand obtains a new paper band from a stack, and simultaneously or shortly after, the right hand obtains a new stack of socks. Finally, both hands bring the acquired paper band and sock stack together, matching and securing the band around the socks.",
+      "hand_usage": "both hands",
+      "duration": 7.399,
+      "timestamp": "2026-02-24T11:33:39.420478",
+      "video_name": "E:\\GSD Analyzer version 2\\backend\\uploads\\d0307865-4562-474d-ade5-40302e404efa.mp4",
+      "feature_hash": "98e79dd5eab7"
+    }
+  ]
+}

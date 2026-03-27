@@ -1,0 +1,3456 @@
+{
+  "source": "GSD_Manual.pdf",
+  "total_movements": 345,
+  "movements": [
+    {
+      "code": "MG2T",
+      "description": "Match and get two parts together",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 76.0,
+      "time_seconds": 2.28,
+      "distance_cm": null,
+      "hand": "both hands",
+      "difficulty": null
+    },
+    {
+      "code": "MG2S",
+      "description": "Match and Get two parts separately",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 107.0,
+      "time_seconds": 3.21,
+      "distance_cm": null,
+      "hand": "both hands",
+      "difficulty": null
+    },
+    {
+      "code": "FOOT (Match)",
+      "description": "Part(s) to machine foot",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 38.0,
+      "time_seconds": 1.14,
+      "distance_cm": null,
+      "hand": "both hands",
+      "difficulty": null
+    },
+    {
+      "code": "MAPE",
+      "description": "Match and add one part with one hand (Easy)",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 50.0,
+      "time_seconds": 1.5,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MAP1",
+      "description": "Match and add one part with one hand",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 56.0,
+      "time_seconds": 1.68,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP2",
+      "description": "Match and add one part with two hands",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 69.0,
+      "time_seconds": 2.07,
+      "distance_cm": null,
+      "hand": "two hands",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P",
+      "description": "Align two parts",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 61.0,
+      "time_seconds": 1.83,
+      "distance_cm": null,
+      "hand": "both hands",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT",
+      "description": "Align or Adjust one part",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 43.0,
+      "time_seconds": 1.29,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "ARPN",
+      "description": "Remove & Re-position assembly under foot",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 75.0,
+      "time_seconds": 2.25,
+      "distance_cm": null,
+      "hand": "both hands",
+      "difficulty": null
+    },
+    {
+      "code": "APSH",
+      "description": "Adjust part(s) by sliding or pushing",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 24.0,
+      "time_seconds": 0.72,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": null
+    },
+    {
+      "code": "FFLD",
+      "description": "Form fold",
+      "category": "Forming Shapes",
+      "time_tmu": 43.0,
+      "time_seconds": 1.29,
+      "distance_cm": null,
+      "hand": "both hands",
+      "difficulty": null
+    },
+    {
+      "code": "FCRS",
+      "description": "Form crease on a part that is already folded",
+      "category": "Forming Shapes",
+      "time_tmu": 28.0,
+      "time_seconds": 0.84,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": null
+    },
+    {
+      "code": "FUNF",
+      "description": "Unfold or lay out",
+      "category": "Forming Shapes",
+      "time_tmu": 23.0,
+      "time_seconds": 0.69,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": null
+    },
+    {
+      "code": "TCUT",
+      "description": "Trim-Cut with scissors (1st)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 50.0,
+      "time_seconds": 1.5,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "TCAT",
+      "description": "Trim - Additional cut with scissors",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 25.0,
+      "time_seconds": 0.75,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "TBLD",
+      "description": "Trim - Cut thread with fixed blade",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 33.0,
+      "time_seconds": 0.99,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "TDCH",
+      "description": "Trim - De-chain parts with scissors",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 49.0,
+      "time_seconds": 1.47,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "APSH",
+      "description": "Aside-Push away (Sliding)",
+      "category": "Asiding",
+      "time_tmu": 24.0,
+      "time_seconds": 0.72,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H",
+      "description": "Aside-Part with one hand (Lifting)",
+      "category": "Asiding",
+      "time_tmu": 23.0,
+      "time_seconds": 0.69,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H",
+      "description": "Aside-Part with two hands (Lifting)",
+      "category": "Asiding",
+      "time_tmu": 42.0,
+      "time_seconds": 1.26,
+      "distance_cm": null,
+      "hand": "two hands",
+      "difficulty": null
+    },
+    {
+      "code": "MS1A",
+      "description": "Machine sew 1cm approx. (Sew to Hold)",
+      "category": "Handling Machine",
+      "time_tmu": 17.0,
+      "time_seconds": 0.51,
+      "distance_cm": 1.0,
+      "hand": "null",
+      "difficulty": null
+    },
+    {
+      "code": "MS1B",
+      "description": "Machine sew 1cm accurately within 1cm (Rarely used)",
+      "category": "Handling Machine",
+      "time_tmu": 26.0,
+      "time_seconds": 0.78,
+      "distance_cm": 1.0,
+      "hand": "null",
+      "difficulty": null
+    },
+    {
+      "code": "MS1C",
+      "description": "Machine sew 1cm precisely within ½ cm.",
+      "category": "Handling Machine",
+      "time_tmu": 37.0,
+      "time_seconds": 1.11,
+      "distance_cm": 1.0,
+      "hand": "null",
+      "difficulty": null
+    },
+    {
+      "code": "MHDW",
+      "description": "Machine hand wheel to raise or lower needle",
+      "category": "Handling Machine",
+      "time_tmu": 46.0,
+      "time_seconds": 1.38,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MBTB",
+      "description": "Operate lever by hand to back tack at beginning",
+      "category": "Handling Machine",
+      "time_tmu": 34.0,
+      "time_seconds": 1.02,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MBTE",
+      "description": "Operate lever by hand to back tack at end",
+      "category": "Handling Machine",
+      "time_tmu": 37.0,
+      "time_seconds": 1.11,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MABT",
+      "description": "Backtack is activated automatically by electronic control at beginning or at end of seam",
+      "category": "Handling Machine",
+      "time_tmu": 10.0,
+      "time_seconds": 0.3,
+      "distance_cm": null,
+      "hand": "null",
+      "difficulty": null
+    },
+    {
+      "code": "MBBT",
+      "description": "Operate button by hand to back tack at beginning or end of seam",
+      "category": "Handling Machine",
+      "time_tmu": 24.0,
+      "time_seconds": 0.72,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MFBT",
+      "description": "Operate by short leg motion to back tack at beginning or end of seam",
+      "category": "Handling Machine",
+      "time_tmu": 18.0,
+      "time_seconds": 0.54,
+      "distance_cm": null,
+      "hand": "null",
+      "difficulty": null
+    },
+    {
+      "code": "GP1E",
+      "description": "GET Part with one hand (Easy)",
+      "category": "GET Codes",
+      "time_tmu": 14.0,
+      "time_seconds": 0.42,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1H",
+      "description": "GET Part with one hand",
+      "category": "GET Codes",
+      "time_tmu": 20.0,
+      "time_seconds": 0.6,
+      "distance_cm": null,
+      "hand": "one hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H",
+      "description": "GET Part with two hands",
+      "category": "GET Codes",
+      "time_tmu": 33.0,
+      "time_seconds": 0.99,
+      "distance_cm": null,
+      "hand": "two hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GPCO",
+      "description": "GET Part contact only",
+      "category": "GET Codes",
+      "time_tmu": 9.0,
+      "time_seconds": 0.27,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GPOH",
+      "description": "GET Part from other hand",
+      "category": "GET Codes",
+      "time_tmu": 6.0,
+      "time_seconds": 0.18,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GPAG",
+      "description": "GET Part by adjusting grasp",
+      "category": "GET Codes",
+      "time_tmu": 10.0,
+      "time_seconds": 0.3,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "easy"
+    },
+    {
+      "code": "PPAL",
+      "description": "PUT Part to approximate location",
+      "category": "PUT Codes",
+      "time_tmu": 10.0,
+      "time_seconds": 0.3,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "easy"
+    },
+    {
+      "code": "PPOH",
+      "description": "PUT Part to other hand",
+      "category": "PUT Codes",
+      "time_tmu": 6.0,
+      "time_seconds": 0.18,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "easy"
+    },
+    {
+      "code": "PPST",
+      "description": "PUT Part to stack",
+      "category": "PUT Codes",
+      "time_tmu": 14.0,
+      "time_seconds": 0.42,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "easy"
+    },
+    {
+      "code": "PPL1",
+      "description": "PUT Part locate once",
+      "category": "PUT Codes",
+      "time_tmu": 27.0,
+      "time_seconds": 0.81,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "PPL2",
+      "description": "PUT Part locate twice",
+      "category": "PUT Codes",
+      "time_tmu": 47.0,
+      "time_seconds": 1.41,
+      "distance_cm": null,
+      "hand": "either",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "S10NA",
+      "description": "Sew 10cm along a straight, non-visible seam, run off at the end. (Guiding & Tensioning: NIL - A straight burst on a single ply; Stopping Accuracy: Greater than 1 cm - Stop along a seam OR run off the fabric)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 10.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S18MB",
+      "description": "Sew 18cm along a curved, non-visible seam, stop to form a backtack. (Guiding & Tensioning: MEDIUM - A straight visible seam or a curved non-visible seam on two plies; Stopping Accuracy: Within 1 cm - Stop to form a non-visible Backtack or at end of non-visible seam)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 18.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S22HC",
+      "description": "Sew 22cm along a curved visible seam, stop at a precise point or to change direction. (Guiding & Tensioning: HIGH - A curved visible seam on two plies or a seam worked in a confined space on two plies; Stopping Accuracy: Within ½ cm - Stop to change direction (needle pivot) OR to form a visible Backtack)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 22.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S15LB",
+      "description": "Sew 15cm along a straight, non-visible seam, stop for a backtack. (Guiding & Tensioning: LOW - A straight, non-visible seam on two plies; Stopping Accuracy: Within 1 cm - Stop to form a non-visible Backtack or at end of non-visible seam)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 15.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S3HC",
+      "description": "Sew 3cm along a curved, visible seam, stop at a precise position or to change direction. (Guiding & Tensioning: HIGH - A curved visible seam on two plies or a seam worked in a confined space on two plies; Stopping Accuracy: Within ½ cm - Stop to change direction (needle pivot) OR to form a visible Backtack)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 3.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S23MA",
+      "description": "Sew 23cm along a straight visible seam, run off at the end. (Guiding & Tensioning: MEDIUM - A straight visible seam or a curved non-visible seam on two plies; Stopping Accuracy: Greater than 1 cm - Stop along a seam OR run off the fabric)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 23.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S40NA",
+      "description": "Sew 40cm along a straight, non-visible seam, run off at the end. (Guiding & Tensioning: NIL - A straight burst on a single ply; Stopping Accuracy: Greater than 1 cm - Stop along a seam OR run off the fabric)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 40.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S52HC",
+      "description": "Sew 52cm along a curved, visible seam, stop at a precise position or to change direction. (Guiding & Tensioning: HIGH - A curved visible seam on two plies or a seam worked in a confined space on two plies; Stopping Accuracy: Within ½ cm - Stop to change direction (needle pivot) OR to form a visible Backtack)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 52.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S60MB",
+      "description": "Sew 60cm along a straight visible seam, stop for a backtack. (Guiding & Tensioning: MEDIUM - A straight visible seam or a curved non-visible seam on two plies; Stopping Accuracy: Within 1 cm - Stop to form a non-visible Backtack or at end of non-visible seam)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 60.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S35MA",
+      "description": "Sew 35cm along a straight, visible seam, run off at the end. (Guiding & Tensioning: MEDIUM - A straight visible seam or a curved non-visible seam on two plies; Stopping Accuracy: Greater than 1 cm - Stop along a seam OR run off the fabric)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 35.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S57HC",
+      "description": "Sew 57cm along a curved, visible seam, stop at a precise position or to change direction. (Guiding & Tensioning: HIGH - A curved visible seam on two plies or a seam worked in a confined space on two plies; Stopping Accuracy: Within ½ cm - Stop to change direction (needle pivot) OR to form a visible Backtack)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 57.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S49LB",
+      "description": "Sew 49cm along a straight non-visible seam, stop for a backtack. (Guiding & Tensioning: LOW - A straight, non-visible seam on two plies; Stopping Accuracy: Within 1 cm - Stop to form a non-visible Backtack or at end of non-visible seam)",
+      "category": "Sewing",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": 49.0,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "F",
+      "description": "Foot motion is a short foot or leg motion when the purpose is not to move the body. Normally used to analyze movements of the foot on the machine treadle or movement of the knee when operating a knee lift or switch.",
+      "category": "Foot Motion",
+      "time_tmu": 8.5,
+      "time_seconds": 0.255,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "P",
+      "description": "A Pace is either a Leg motion with the purpose of moving the body, or a leg motion that is longer than 30cms. Normally used to evaluate Walking, count the number of times the foot strikes the floor, or for operating foot treadles.",
+      "category": "Leg Motion / Pace",
+      "time_tmu": 18.0,
+      "time_seconds": 0.54,
+      "distance_cm": "longer than 30",
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "E",
+      "description": "An Eye Action is an action with the purpose of either recognizing a readily distinguishable characteristic of an object (Focus) or shifting the aim of the axis of vision to a new viewing area (Head Turning). Covers a focus area of 10cm diameter at 40cm from the eyes. Recognition time is sufficient for a simple binary decision only.",
+      "category": "Eye Action",
+      "time_tmu": 7.0,
+      "time_seconds": 0.21,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "B",
+      "description": "Bend and Arise is a lowering of the trunk followed by an arise. The criterion is whether the operator is able to reach to or below the knees. Kneeling on both knees should be analyzed 2B.",
+      "category": "Bend and Arise",
+      "time_tmu": 61.0,
+      "time_seconds": 1.83,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "BD",
+      "description": "Bend down (split from Bend and Arise 'B' code).",
+      "category": "Bend",
+      "time_tmu": 29.0,
+      "time_seconds": 0.87,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AB",
+      "description": "Arise from bending (split from Bend and Arise 'B' code).",
+      "category": "Arise",
+      "time_tmu": 32.0,
+      "time_seconds": 0.96,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "SIT",
+      "description": "Sit is the action of sitting down on a seat. The motion starts with the bending of the trunk and ends with the operator seated.",
+      "category": "Sit",
+      "time_tmu": 35.0,
+      "time_seconds": 1.05,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "STD",
+      "description": "Stand is the action of arising from a seated position. The motion starts with the operator leaning forward to shift the balance and ends with the operator standing upright.",
+      "category": "Stand",
+      "time_tmu": 44.0,
+      "time_seconds": 1.32,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "A",
+      "description": "Apply pressure is an action with the purpose of exerting muscular force on an object. The motion starts with the body member in contact with the object, and includes the application of controlled increasing muscular force, a minimum reaction time to permit the reversal of force, and the subsequent releasing of muscular force. Ends with the body member in contact with the object but with muscular force released. Maximum 6mm allowed movement.",
+      "category": "Apply Pressure",
+      "time_tmu": 14.0,
+      "time_seconds": 0.42,
+      "distance_cm": "max 0.6",
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "R",
+      "description": "Regrasp is a hand action with the purpose of changing the grasp on an object. Starts with the object in the hand, includes digital and hand muscular readjustment on an object, and ends with the object in a new location in the hand. If the hand relinquishes control and then secures another grasp on the object, the action will be a GET, not a REGRASP.",
+      "category": "Regrasp",
+      "time_tmu": 6.0,
+      "time_seconds": 0.18,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GW",
+      "description": "Get weight is the action required for the muscles of the hand and arm to take up the weight of an object. Starts with the grasp on the object completed and includes the muscular force necessary to gain full control of the weight of the object and ends when the object is sufficiently under control to permit movement of the object. When the weight or resistance is less than 2kg (4lbs) per hand, no GW is assigned. When the resistance exceeds 2kg, 1 TMU is assigned for every kg including the first 2.",
+      "category": "Get Weight",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PW",
+      "description": "Put weight is in addition to a put motion depending on the weight of the object moved. Starts when the move begins and includes the additional time, over and above the move time in Put, to compensate for the difference in time required in moving heavy and light objects over the same distance. Ends when the move ends. Only weights above 2 kg should be considered. Between 2kg and 5kg 1 TMU is allowed and coded PW5. Between 5 and 10kg 2 TMU’s are allowed and coded PW10 etc. General rule: 1 TMU per 5kg.",
+      "category": "Put Weight",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "C",
+      "description": "Crank is a motion with the purpose of moving an object in a circular path of more than half a revolution with the hand or fingers. Starts with the hand on object and includes all transporting motions necessary to move an object in a circular path. Ends with the hand on the object when one revolution is completed. PW applies to each revolution, GW applies once to a continuous series of revolutions or each for intermittent.",
+      "category": "Crank",
+      "time_tmu": 15.0,
+      "time_seconds": 0.45,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WW",
+      "description": "Write Word applies to the writing of any word of 2 or more letters. The average number of letters per word was found to be 4.99 and the average time to write a letter in a word including capitals was found to be 17.00 TMU. Limitations: Letters/figures under 25 mm (1”) in height only, printed or written free hand not drawn with care.",
+      "category": "Writing Data",
+      "time_tmu": 84.8,
+      "time_seconds": 2.544,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WL",
+      "description": "Write Letter applies to the writing of any small or capital letter that is not part of a word. Limitations: Letters/figures under 25 mm (1”) in height only, printed or written free hand not drawn with care.",
+      "category": "Writing Data",
+      "time_tmu": 25.1,
+      "time_seconds": 0.753,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WD",
+      "description": "Write Digit applies to the writing of any single number. Limitations: Letters/figures under 25 mm (1”) in height only, printed or written free hand not drawn with care.",
+      "category": "Writing Data",
+      "time_tmu": 17.2,
+      "time_seconds": 0.516,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WP",
+      "description": "Write Punctuation applies to the writing of any punctuation mark. Punctuation marks were treated as discrete entities (e.g., “?” and “!” were both treated as one mark only). Decimal points should be considered as punctuation marks. Limitations: Letters/figures under 25 mm (1”) in height only, printed or written free hand not drawn with care.",
+      "category": "Writing Data",
+      "time_tmu": 9.6,
+      "time_seconds": 0.288,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "RW",
+      "description": "Read Word applies to the reading of any word of a non-technical nature.",
+      "category": "Reading Data",
+      "time_tmu": 5.0,
+      "time_seconds": 0.15,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "B-STOP",
+      "description": "Addition to sewing time for a 'B' precision stop.",
+      "category": "Machine Stop",
+      "time_tmu": 9.0,
+      "time_seconds": 0.27,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "precision"
+    },
+    {
+      "code": "C-STOP",
+      "description": "Addition to sewing time for a 'C' precision stop.",
+      "category": "Machine Stop",
+      "time_tmu": 20.0,
+      "time_seconds": 0.6,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "precision"
+    },
+    {
+      "code": "MAPE5",
+      "description": "Obtain & match 1 part, easy to obtain & control with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 42.0,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MAPE15",
+      "description": "Obtain & match 1 part, easy to obtain & control with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 45.4,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MAPE30",
+      "description": "Obtain & match 1 part, easy to obtain & control with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 49.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MAPE45",
+      "description": "Obtain & match 1 part, easy to obtain & control with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 53.4,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MAPE80",
+      "description": "Obtain & match 1 part, easy to obtain & control with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 57.6,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "MAP15",
+      "description": "Obtain & match 1 part, difficult to obtain but controllable with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 44.4,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP115",
+      "description": "Obtain & match 1 part, difficult to obtain but controllable with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 54.3,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP130",
+      "description": "Obtain & match 1 part, difficult to obtain but controllable with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 62.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP145",
+      "description": "Obtain & match 1 part, difficult to obtain but controllable with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 72.2,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP180",
+      "description": "Obtain & match 1 part, difficult to obtain but controllable with 1 hand. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 82.6,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP25",
+      "description": "Obtain & match 1 part, difficult to obtain and 2 hands to control. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 58.7,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP215",
+      "description": "Obtain & match 1 part, difficult to obtain and 2 hands to control. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 68.8,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP230",
+      "description": "Obtain & match 1 part, difficult to obtain and 2 hands to control. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 74.8,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP245",
+      "description": "Obtain & match 1 part, difficult to obtain and 2 hands to control. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 85.0,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MAP280",
+      "description": "Obtain & match 1 part, difficult to obtain and 2 hands to control. (Reach to part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 96.7,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "MG2T5",
+      "description": "Matching 2 parts, parts matched simultaneously with both hands. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 53.4,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "MG2T15",
+      "description": "Matching 2 parts, parts matched simultaneously with both hands. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 62.9,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "MG2T30",
+      "description": "Matching 2 parts, parts matched simultaneously with both hands. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 71.3,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "MG2T45",
+      "description": "Matching 2 parts, parts matched simultaneously with both hands. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 81.9,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "MG2T80",
+      "description": "Matching 2 parts, parts matched simultaneously with both hands. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 92.6,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "MG2S5",
+      "description": "Matching 2 parts, parts obtained separately and matched. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 63.4,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MG2S15",
+      "description": "Matching 2 parts, parts obtained separately and matched. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 81.4,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MG2S30",
+      "description": "Matching 2 parts, parts obtained separately and matched. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 98.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MG2S45",
+      "description": "Matching 2 parts, parts obtained separately and matched. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 117.6,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MG2S80",
+      "description": "Matching 2 parts, parts obtained separately and matched. (Reach to first part)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 137.7,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FOOT5",
+      "description": "Add assembly to the machine foot. (Move part to foot)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 32.5,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FOOT15",
+      "description": "Add assembly to the machine foot. (Move part to foot)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 37.1,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FOOT30",
+      "description": "Add assembly to the machine foot. (Move part to foot)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 41.7,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FOOT45",
+      "description": "Add assembly to the machine foot. (Move part to foot)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 47.6,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FOOT80",
+      "description": "Add assembly to the machine foot. (Move part to foot)",
+      "category": "Obtain and Match Parts",
+      "time_tmu": 53.6,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AM2P5",
+      "description": "Aligning parts either prior to sewing or between bursts of sewing, when both top and bottom parts are grasped and moved to align edges. Used to align the first two parts when aligning three parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 56.1,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "both",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P15",
+      "description": "Aligning parts either prior to sewing or between bursts of sewing, when both top and bottom parts are grasped and moved to align edges. Used to align the first two parts when aligning three parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 59.9,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "both",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P30",
+      "description": "Aligning parts either prior to sewing or between bursts of sewing, when both top and bottom parts are grasped and moved to align edges. Used to align the first two parts when aligning three parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 63.0,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "both",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P45",
+      "description": "Aligning parts either prior to sewing or between bursts of sewing, when both top and bottom parts are grasped and moved to align edges. Used to align the first two parts when aligning three parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 66.5,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "both",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P80",
+      "description": "Aligning parts either prior to sewing or between bursts of sewing, when both top and bottom parts are grasped and moved to align edges. Used to align the first two parts when aligning three parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 73.0,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "both",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P",
+      "description": "Aligning parts either prior to sewing or between bursts of sewing, when both top and bottom parts are grasped and both parts are moved to align the edges. Used to align the first two parts when aligning three parts, followed by AJPT. Used for alignment of edges to measure or buttoning-up.",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "both",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT5",
+      "description": "Adjusting one part to another, where one part remains static. Used to adjust the third part to the first two parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 36.5,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "one",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT15",
+      "description": "Adjusting one part to another, where one part remains static. Used to adjust the third part to the first two parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 41.6,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "one",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT30",
+      "description": "Adjusting one part to another, where one part remains static. Used to adjust the third part to the first two parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 45.1,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "one",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT45",
+      "description": "Adjusting one part to another, where one part remains static. Used to adjust the third part to the first two parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 49.8,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "one",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT80",
+      "description": "Adjusting one part to another, where one part remains static. Used to adjust the third part to the first two parts. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 54.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "one",
+      "difficulty": null
+    },
+    {
+      "code": "AJPT",
+      "description": "Typically used for adjusting one part to another, e.g., top part to static bottom part. Used to adjust the third part to the first two parts. Edges slid together to align them. Used for alignment of edges to measure.",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "one",
+      "difficulty": null
+    },
+    {
+      "code": "PPAL5",
+      "description": "Lift to pull out seam. Short putting action for vacuum cutter. Sweeping actions with a hand iron. Releasing an iron held on a gantry. (Put part to approx location)",
+      "category": "Get and Put Data",
+      "time_tmu": 3.0,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPAL15",
+      "description": "Lift to pull out seam. Short putting action for vacuum cutter. Sweeping actions with a hand iron. Releasing an iron held on a gantry. (Put part to approx location)",
+      "category": "Get and Put Data",
+      "time_tmu": 6.6,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPAL30",
+      "description": "Lift to pull out seam. Short putting action for vacuum cutter. Sweeping actions with a hand iron. Releasing an iron held on a gantry. (Put part to approx location)",
+      "category": "Get and Put Data",
+      "time_tmu": 11.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPAL45",
+      "description": "Lift to pull out seam. Short putting action for vacuum cutter. Sweeping actions with a hand iron. Releasing an iron held on a gantry. (Put part to approx location)",
+      "category": "Get and Put Data",
+      "time_tmu": 15.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPAL80",
+      "description": "Lift to pull out seam. Short putting action for vacuum cutter. Sweeping actions with a hand iron. Releasing an iron held on a gantry. (Put part to approx location)",
+      "category": "Get and Put Data",
+      "time_tmu": 19.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPAL",
+      "description": "Lift to pull out seam. Short putting action for vacuum cutter. Applied to sweeping actions with a hand iron. Releasing an iron held on a gantry. Also used as 'Put part to approx location' in general Get/Put.",
+      "category": "Get and Put Data / Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG5",
+      "description": "Simple regrasp. (Get part to adjust only grasp)",
+      "category": "Get and Put Data",
+      "time_tmu": 8.0,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG15",
+      "description": "Simple regrasp. (Get part to adjust only grasp)",
+      "category": "Get and Put Data",
+      "time_tmu": 11.0,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG30",
+      "description": "Simple regrasp. (Get part to adjust only grasp)",
+      "category": "Get and Put Data",
+      "time_tmu": 14.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG45",
+      "description": "Simple regrasp. (Get part to adjust only grasp)",
+      "category": "Get and Put Data",
+      "time_tmu": 18.0,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG80",
+      "description": "Simple regrasp. (Get part to adjust only grasp)",
+      "category": "Get and Put Data",
+      "time_tmu": 22.1,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG",
+      "description": "Simple regrasp. (Get part to adjust only grasp)",
+      "category": "Get and Put Data / Alignment or Adjustment of Parts",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH5",
+      "description": "Pivoting work held by the needle; sliding parts together to align them; linear movements around the workplace (e.g., smoothing panels, pushing in/out guides, opening/closing zippers); operator regrasps and slides part aside; general sliding motions; smoothing out panels for quality control, pressing, fusing, packing. (Move part / Reach to part)",
+      "category": "Alignment or Adjustment of Parts / Asiding",
+      "time_tmu": 17.0,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH15",
+      "description": "Pivoting work held by the needle; sliding parts together to align them; linear movements around the workplace (e.g., smoothing panels, pushing in/out guides, opening/closing zippers); operator regrasps and slides part aside; general sliding motions; smoothing out panels for quality control, pressing, fusing, packing. (Move part / Reach to part)",
+      "category": "Alignment or Adjustment of Parts / Asiding",
+      "time_tmu": 20.6,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH30",
+      "description": "Pivoting work held by the needle; sliding parts together to align them; linear movements around the workplace (e.g., smoothing panels, pushing in/out guides, opening/closing zippers); operator regrasps and slides part aside; general sliding motions; smoothing out panels for quality control, pressing, fusing, packing. (Move part / Reach to part)",
+      "category": "Alignment or Adjustment of Parts / Asiding",
+      "time_tmu": 25.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH45",
+      "description": "Pivoting work held by the needle; sliding parts together to align them; linear movements around the workplace (e.g., smoothing panels, pushing in/out guides, opening/closing zippers); operator regrasps and slides part aside; general sliding motions; smoothing out panels for quality control, pressing, fusing, packing. (Move part / Reach to part)",
+      "category": "Alignment or Adjustment of Parts / Asiding",
+      "time_tmu": 29.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH80",
+      "description": "Pivoting work held by the needle; sliding parts together to align them; linear movements around the workplace (e.g., smoothing panels, pushing in/out guides, opening/closing zippers); operator regrasps and slides part aside; general sliding motions; smoothing out panels for quality control, pressing, fusing, packing. (Move part / Reach to part)",
+      "category": "Alignment or Adjustment of Parts / Asiding",
+      "time_tmu": 33.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH",
+      "description": "Pivoting work held by the needle (machine foot raised prior); sliding parts together to align them (e.g., rolling parts between fingers); linear movements around workplace (e.g., smoothing panels, pushing in/out guides); opening/closing zippers; operator regrasps and slides the part aside; general sliding motions (e.g., pushing fabric build-up); smoothing out panels for quality control, pressing, fusing, packing. With automatic raise and lower machine foot for needle pivot.",
+      "category": "Alignment or Adjustment of Parts / Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN5",
+      "description": "Taking hold of part(s), removing from foot, turning to new alignment, regrasing, positioning under machine foot, then lowering machine foot. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 70.2,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN15",
+      "description": "Taking hold of part(s), removing from foot, turning to new alignment, regrasing, positioning under machine foot, then lowering machine foot. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 74.0,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN30",
+      "description": "Taking hold of part(s), removing from foot, turning to new alignment, regrasing, positioning under machine foot, then lowering machine foot. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 77.1,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN45",
+      "description": "Taking hold of part(s), removing from foot, turning to new alignment, regrasing, positioning under machine foot, then lowering machine foot. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 80.6,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN80",
+      "description": "Taking hold of part(s), removing from foot, turning to new alignment, regrasing, positioning under machine foot, then lowering machine foot. (Reach to part)",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": 87.1,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN",
+      "description": "Taking hold of the part(s), removing them from the foot, turning them to a new alignment, regrasing them and positioning them under the machine foot, then lowering the machine foot.",
+      "category": "Alignment or Adjustment of Parts",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD5",
+      "description": "Folding parts (e.g., hem, part in half) including a regrasp at the end to hold the folded part. Used for pressing, examination, packing, folding back collars/parts, presentation folding garments, folding box flaps. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 37.9,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD15",
+      "description": "Folding parts (e.g., hem, part in half) including a regrasp at the end to hold the folded part. Used for pressing, examination, packing, folding back collars/parts, presentation folding garments, folding box flaps. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 41.7,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD30",
+      "description": "Folding parts (e.g., hem, part in half) including a regrasp at the end to hold the folded part. Used for pressing, examination, packing, folding back collars/parts, presentation folding garments, folding box flaps. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 44.8,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD45",
+      "description": "Folding parts (e.g., hem, part in half) including a regrasp at the end to hold the folded part. Used for pressing, examination, packing, folding back collars/parts, presentation folding garments, folding box flaps. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 48.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD80",
+      "description": "Folding parts (e.g., hem, part in half) including a regrasp at the end to hold the folded part. Used for pressing, examination, packing, folding back collars/parts, presentation folding garments, folding box flaps. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 54.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD",
+      "description": "Folding parts (e.g., hem, part in half) with a regrasp to hold the folded part. Used in pressing, examination, packing, for collars, seams, garments, box flaps. Can be used for tucking in seams/thread ends, folding boxes, bags, garments.",
+      "category": "Forming Shapes",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS5",
+      "description": "Smoothing action including pressure to form a crease. Used for smoothing down seams, creasing pleats, pressing down sealing tape. (Crease part)",
+      "category": "Forming Shapes",
+      "time_tmu": 21.0,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS15",
+      "description": "Smoothing action including pressure to form a crease. Used for smoothing down seams, creasing pleats, pressing down sealing tape. (Crease part)",
+      "category": "Forming Shapes",
+      "time_tmu": 24.6,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS30",
+      "description": "Smoothing action including pressure to form a crease. Used for smoothing down seams, creasing pleats, pressing down sealing tape. (Crease part)",
+      "category": "Forming Shapes",
+      "time_tmu": 29.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS45",
+      "description": "Smoothing action including pressure to form a crease. Used for smoothing down seams, creasing pleats, pressing down sealing tape. (Crease part)",
+      "category": "Forming Shapes",
+      "time_tmu": 33.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS80",
+      "description": "Smoothing action including pressure to form a crease. Used for smoothing down seams, creasing pleats, pressing down sealing tape. (Crease part)",
+      "category": "Forming Shapes",
+      "time_tmu": 37.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS",
+      "description": "Smoothing action including pressure to form a crease. Used for smoothing down seams, creasing pleats on pockets, pressing down sealing tape. Any smoothing action requiring pressure.",
+      "category": "Forming Shapes",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF5",
+      "description": "Folding or unfolding without a regrasp to hold at the end. Used for turning out garments (wrong side out to right side out), opening/closing flaps on sewing jigs or boxes/cartons. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 18.0,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF15",
+      "description": "Folding or unfolding without a regrasp to hold at the end. Used for turning out garments (wrong side out to right side out), opening/closing flaps on sewing jigs or boxes/cartons. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 21.8,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF30",
+      "description": "Folding or unfolding without a regrasp to hold at the end. Used for turning out garments (wrong side out to right side out), opening/closing flaps on sewing jigs or boxes/cartons. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 24.9,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF45",
+      "description": "Folding or unfolding without a regrasp to hold at the end. Used for turning out garments (wrong side out to right side out), opening/closing flaps on sewing jigs or boxes/cartons. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 28.4,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF80",
+      "description": "Folding or unfolding without a regrasp to hold at the end. Used for turning out garments (wrong side out to right side out), opening/closing flaps on sewing jigs or boxes/cartons. (Reach to part)",
+      "category": "Forming Shapes",
+      "time_tmu": 34.9,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF",
+      "description": "Folding or unfolding completed without a regrasp. Used for turning out garments (wrong side out to right side out), opening/closing flaps on sewing jigs or boxes/cartons. Can be used for tucking in seams/thread ends, folding boxes, bags, garments.",
+      "category": "Forming Shapes",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT5",
+      "description": "Trimming threads with scissors. Cutting fabric (excess fabric, binding, notches). Poking out collar points (pick up tool, position, push out point, aside tool). Poking/adjusting fabric between sewing bursts. (Pick up)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 40.2,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT15",
+      "description": "Trimming threads with scissors. Cutting fabric (excess fabric, binding, notches). Poking out collar points (pick up tool, position, push out point, aside tool). Poking/adjusting fabric between sewing bursts. (Pick up)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 47.4,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT30",
+      "description": "Trimming threads with scissors. Cutting fabric (excess fabric, binding, notches). Poking out collar points (pick up tool, position, push out point, aside tool). Poking/adjusting fabric between sewing bursts. (Pick up)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 52.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT45",
+      "description": "Trimming threads with scissors. Cutting fabric (excess fabric, binding, notches). Poking out collar points (pick up tool, position, push out point, aside tool). Poking/adjusting fabric between sewing bursts. (Pick up)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 63.7,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT80",
+      "description": "Trimming threads with scissors. Cutting fabric (excess fabric, binding, notches). Poking out collar points (pick up tool, position, push out point, aside tool). Poking/adjusting fabric between sewing bursts. (Pick up)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 77.9,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT",
+      "description": "Used for trimming threads with scissors, cutting fabric (excess, binding, notches), poking out collar points (including tool pick up/aside), or poking/adjusting fabric between sewing bursts. First cut including pick up and dispose scissors.",
+      "category": "Trimming and Tool Use",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT5",
+      "description": "Subsequent cuts or cuts using 'palm scissors' (operator doesn't pick up/put down scissors). Additional pokes for collar points. Poking/adjusting fabric between sewing bursts. (Aside scissors)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 19.1,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT15",
+      "description": "Subsequent cuts or cuts using 'palm scissors' (operator doesn't pick up/put down scissors). Additional pokes for collar points. Poking/adjusting fabric between sewing bursts. (Aside scissors)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 23.9,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT30",
+      "description": "Subsequent cuts or cuts using 'palm scissors' (operator doesn't pick up/put down scissors). Additional pokes for collar points. Poking/adjusting fabric between sewing bursts. (Aside scissors)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 28.3,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT45",
+      "description": "Subsequent cuts or cuts using 'palm scissors' (operator doesn't pick up/put down scissors). Additional pokes for collar points. Poking/adjusting fabric between sewing bursts. (Aside scissors)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 33.6,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT80",
+      "description": "Subsequent cuts or cuts using 'palm scissors' (operator doesn't pick up/put down scissors). Additional pokes for collar points. Poking/adjusting fabric between sewing bursts. (Aside scissors)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 39.0,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT",
+      "description": "Similar to TCUT, but for subsequent cuts or cuts using 'palm scissors' (no pick up/put down). Used for additional pokes (collar points) or poking/adjusting fabric between sewing bursts. For snips (palmed) and other cutting devices.",
+      "category": "Trimming and Tool Use",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD5",
+      "description": "Cutting thread using a fixed blade cutter (lockstitch, chainstitch, cover seam machines) or a back latch device (part(s) grasped, thread pulled through blade). (Reach to Part)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 27.9,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD15",
+      "description": "Cutting thread using a fixed blade cutter (lockstitch, chainstitch, cover seam machines) or a back latch device (part(s) grasped, thread pulled through blade). (Reach to Part)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 31.7,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD30",
+      "description": "Cutting thread using a fixed blade cutter (lockstitch, chainstitch, cover seam machines) or a back latch device (part(s) grasped, thread pulled through blade). (Reach to Part)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 34.8,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD45",
+      "description": "Cutting thread using a fixed blade cutter (lockstitch, chainstitch, cover seam machines) or a back latch device (part(s) grasped, thread pulled through blade). (Reach to Part)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 38.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD80",
+      "description": "Cutting thread using a fixed blade cutter (lockstitch, chainstitch, cover seam machines) or a back latch device (part(s) grasped, thread pulled through blade). (Reach to Part)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 44.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD",
+      "description": "Refers to cutting thread using a fixed blade cutter (on lockstitch, chainstitch, cover seam machines) or a back latch device.",
+      "category": "Trimming and Tool Use",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TDCH",
+      "description": "Very specific code including reaching to the part, positioning scissors to the thread, making a cut, and putting the part aside. De chain & stack 1 hand.",
+      "category": "Trimming and Tool Use",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "F",
+      "description": "Operating foot switch/pedal, knee lever, underbed thread trimmer, foot operated back tack device. Also, for lowering machine foot when time limiting after APSH pivot. Or Leg Motion shorter than 12\".",
+      "category": "Additional MTM Elements / Trimming and Tool Use / Machine Handling",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "foot",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H5",
+      "description": "Placing small parts aside. Can also be used for placing larger parts aside or lifting work onto the worktable. (Move part)",
+      "category": "Asiding",
+      "time_tmu": 17.2,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H15",
+      "description": "Placing small parts aside. Can also be used for placing larger parts aside or lifting work onto the worktable. (Move part)",
+      "category": "Asiding",
+      "time_tmu": 21.2,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H30",
+      "description": "Placing small parts aside. Can also be used for placing larger parts aside or lifting work onto the worktable. (Move part)",
+      "category": "Asiding",
+      "time_tmu": 26.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H45",
+      "description": "Placing small parts aside. Can also be used for placing larger parts aside or lifting work onto the worktable. (Move part)",
+      "category": "Asiding",
+      "time_tmu": 32.0,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H80",
+      "description": "Placing small parts aside. Can also be used for placing larger parts aside or lifting work onto the worktable. (Move part)",
+      "category": "Asiding",
+      "time_tmu": 38.0,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS1H",
+      "description": "Placing small parts aside, or larger parts aside, or lifting work onto the worktable (sewing/ancillary).",
+      "category": "Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H5",
+      "description": "Placing work aside from the work area (usually larger parts). Lifting work onto the workplace. Opening out larger panels. Opening up garments to expose inside (using both hands). (Move part)",
+      "category": "Asiding",
+      "time_tmu": 31.2,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H15",
+      "description": "Placing work aside from the work area (usually larger parts). Lifting work onto the workplace. Opening out larger panels. Opening up garments to expose inside (using both hands). (Move part)",
+      "category": "Asiding",
+      "time_tmu": 35.6,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H30",
+      "description": "Placing work aside from the work area (usually larger parts). Lifting work onto the workplace. Opening out larger panels. Opening up garments to expose inside (using both hands). (Move part)",
+      "category": "Asiding",
+      "time_tmu": 40.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H45",
+      "description": "Placing work aside from the work area (usually larger parts). Lifting work onto the workplace. Opening out larger panels. Opening up garments to expose inside (using both hands). (Move part)",
+      "category": "Asiding",
+      "time_tmu": 46.0,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H80",
+      "description": "Placing work aside from the work area (usually larger parts). Lifting work onto the workplace. Opening out larger panels. Opening up garments to expose inside (using both hands). (Move part)",
+      "category": "Asiding",
+      "time_tmu": 52.0,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H",
+      "description": "Placing work aside from the work area (usually larger parts). Lifting work onto the workplace. Opening out larger panels. Opening up garments to expose the inside, carried out using both hands.",
+      "category": "Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "MS1A",
+      "description": "Simple start and stop of the machine, typically a sew to hold to secure pieces under machine foot and needle. (Sew to hold shape)",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MS1B",
+      "description": "Sewing 1 cm with a degree of accuracy or precision in the stopping precision. (Accurate stop to stop > 1cm)",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": "1 cm",
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MS1C",
+      "description": "Used for small 'box tacks' or triangular tacks (e.g., corner of pockets). (Precise stop to stop < 1/2 cm)",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": "< 1.27 cm",
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MHDW",
+      "description": "Action of raising or lowering the needle using the hand wheel. Further motions to 'walk' the needle into a precise stop involve regrasing the wheel and moving it in a circular path.",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "hand",
+      "difficulty": null
+    },
+    {
+      "code": "MBTB",
+      "description": "Forming a backtack using a lever backtack device at the start of the seam. (Lever operated press to activate)",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MBTE",
+      "description": "Forming a backtack using a lever backtack device at the end of the seam. (Lever operated press to activate)",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MABT",
+      "description": "Automatic backtack, automatically activated with no human motion required.",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MBBT",
+      "description": "Button operated backtack, button pressed to activate.",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "button operated",
+      "difficulty": null
+    },
+    {
+      "code": "MFBT",
+      "description": "Foot activated backtack, foot pressed to activate.",
+      "category": "Handling Machine",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "foot operated",
+      "difficulty": null
+    },
+    {
+      "code": "PPL15",
+      "description": "Locating the point of an iron along a seam (e.g., 'seam busting'). (Put part locate once)",
+      "category": "Get and Put Data",
+      "time_tmu": 21.1,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL115",
+      "description": "Locating the point of an iron along a seam (e.g., 'seam busting'). (Put part locate once)",
+      "category": "Get and Put Data",
+      "time_tmu": 25.7,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL130",
+      "description": "Locating the point of an iron along a seam (e.g., 'seam busting'). (Put part locate once)",
+      "category": "Get and Put Data",
+      "time_tmu": 30.3,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL145",
+      "description": "Locating the point of an iron along a seam (e.g., 'seam busting'). (Put part locate once)",
+      "category": "Get and Put Data",
+      "time_tmu": 36.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL180",
+      "description": "Locating the point of an iron along a seam (e.g., 'seam busting'). (Put part locate once)",
+      "category": "Get and Put Data",
+      "time_tmu": 41.4,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL1",
+      "description": "Most likely code for 'seam busting' (locating iron point along seam). Also general 'Put part locate once'.",
+      "category": "Get and Put Data / Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST5",
+      "description": "Placing an iron aside to a stand or onto a table. (Put part to stack)",
+      "category": "Get and Put Data",
+      "time_tmu": 3.2,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST15",
+      "description": "Placing an iron aside to a stand or onto a table. (Put part to stack)",
+      "category": "Get and Put Data",
+      "time_tmu": 7.6,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST30",
+      "description": "Placing an iron aside to a stand or onto a table. (Put part to stack)",
+      "category": "Get and Put Data",
+      "time_tmu": 12.2,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST45",
+      "description": "Placing an iron aside to a stand or onto a table. (Put part to stack)",
+      "category": "Get and Put Data",
+      "time_tmu": 18.0,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST80",
+      "description": "Placing an iron aside to a stand or onto a table. (Put part to stack)",
+      "category": "Get and Put Data",
+      "time_tmu": 24.0,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST",
+      "description": "Placing an iron aside to a stand or onto a table. Also general 'Put part to stack'.",
+      "category": "Get and Put Data / Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GP1E5",
+      "description": "Easy to obtain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 8.9,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1E15",
+      "description": "Easy to obtain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 12.7,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1E30",
+      "description": "Easy to obtain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 15.8,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1E45",
+      "description": "Easy to obtain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 19.3,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1E80",
+      "description": "Easy to obtain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 25.8,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1E",
+      "description": "Easy to obtain control of an object with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "1 hand",
+      "difficulty": "easy"
+    },
+    {
+      "code": "GP1H5",
+      "description": "Difficult to gain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 14.1,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP1H15",
+      "description": "Difficult to gain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 19.2,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP1H30",
+      "description": "Difficult to gain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 22.7,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP1H45",
+      "description": "Difficult to gain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 27.4,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP1H80",
+      "description": "Difficult to gain control with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 32.4,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP1H",
+      "description": "Difficult to gain control of an object with one hand.",
+      "category": "Get and Put Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "1 hand",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H5",
+      "description": "Difficult to gain control with two hands.",
+      "category": "Get and Put Data",
+      "time_tmu": 27.1,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H15",
+      "description": "Difficult to gain control with two hands.",
+      "category": "Get and Put Data",
+      "time_tmu": 32.2,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H30",
+      "description": "Difficult to gain control with two hands.",
+      "category": "Get and Put Data",
+      "time_tmu": 35.7,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H45",
+      "description": "Difficult to gain control with two hands.",
+      "category": "Get and Put Data",
+      "time_tmu": 40.4,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H80",
+      "description": "Difficult to gain control with two hands.",
+      "category": "Get and Put Data",
+      "time_tmu": 45.4,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GP2H",
+      "description": "Difficult to gain control of an object with two hands.",
+      "category": "Get and Put Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "2 hands",
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GPCO5",
+      "description": "Get part from contact only.",
+      "category": "Get and Put Data",
+      "time_tmu": 2.8,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPCO15",
+      "description": "Get part from contact only.",
+      "category": "Get and Put Data",
+      "time_tmu": 6.1,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPCO30",
+      "description": "Get part from contact only.",
+      "category": "Get and Put Data",
+      "time_tmu": 9.5,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPCO45",
+      "description": "Get part from contact only.",
+      "category": "Get and Put Data",
+      "time_tmu": 13.5,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPCO80",
+      "description": "Get part from contact only.",
+      "category": "Get and Put Data",
+      "time_tmu": 17.3,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPCO",
+      "description": "Obtain control of an object with the hand or fingers from contact only.",
+      "category": "Get and Put Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPOH",
+      "description": "Get part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH5",
+      "description": "Put part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 2.5,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH15",
+      "description": "Put part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 5.5,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH30",
+      "description": "Put part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 10.0,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH45",
+      "description": "Put part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 15.5,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH80",
+      "description": "Put part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": 22.2,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH",
+      "description": "Put part to other hand.",
+      "category": "Get and Put Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL25",
+      "description": "Put part locate twice.",
+      "category": "Get and Put Data",
+      "time_tmu": 40.2,
+      "time_seconds": null,
+      "distance_cm": 5,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL215",
+      "description": "Put part locate twice.",
+      "category": "Get and Put Data",
+      "time_tmu": 45.8,
+      "time_seconds": null,
+      "distance_cm": 15,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL230",
+      "description": "Put part locate twice.",
+      "category": "Get and Put Data",
+      "time_tmu": 50.4,
+      "time_seconds": null,
+      "distance_cm": 30,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL245",
+      "description": "Put part locate twice.",
+      "category": "Get and Put Data",
+      "time_tmu": 55.4,
+      "time_seconds": null,
+      "distance_cm": 45,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL280",
+      "description": "Put part locate twice.",
+      "category": "Get and Put Data",
+      "time_tmu": 61.5,
+      "time_seconds": null,
+      "distance_cm": 80,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL2",
+      "description": "Put part locate twice.",
+      "category": "Get and Put Data / Asiding",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "SIT",
+      "description": "Sit.",
+      "category": "MTM-1 Body Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "STD",
+      "description": "Stand.",
+      "category": "MTM-1 Body Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "P",
+      "description": "POSITION: Align, orient, or mesh one object with another object. (Principal MTM-1 motion). Or Pace or walk (Body motion).",
+      "category": "MTM-1 Principal Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "B",
+      "description": "BEND, STOOP OR KNEEL ON ONE KNEE. (MTM-1 Body motion).",
+      "category": "MTM-1 Body Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "BD",
+      "description": "Bend. (From Decision Model 4.8, Body motion).",
+      "category": "Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AB",
+      "description": "ARISE FROM ONE KNEE. (MTM-1 Body motion). Or Arise from bend (Body motion).",
+      "category": "MTM-1 Body Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GW",
+      "description": "Get weight with hand or arm.",
+      "category": "Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PW",
+      "description": "Put weight when moving on an object.",
+      "category": "Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "R",
+      "description": "REACH: Movement of the hand to a destination. (Principal MTM-1 motion). Or Change grasp on an object (Hand/Arm motion).",
+      "category": "MTM-1 Principal Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "C",
+      "description": "CRANK: Hand motion in a circular path. (Principal MTM-1 motion). Or Crank an object in a circular path by hand (Hand motion).",
+      "category": "MTM-1 Principal Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "hand",
+      "difficulty": null
+    },
+    {
+      "code": "A",
+      "description": "APPLY PRESSURE: To exert force upon an object. (Principal MTM-1 motion). Or Apply muscular force to an object (Hand motion).",
+      "category": "MTM-1 Principal Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "E",
+      "description": "EYE ACTION. (From MTM-1 ET & EF). Or Eye action to shift to a new viewing area or to perform a binary decision (Eye motion).",
+      "category": "MTM-1 Principal Motion / Additional MTM Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "G",
+      "description": "GRASP: To secure control of an object with the fingers or hand. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "RL",
+      "description": "RELEASE: To relinquish control of an object. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "M",
+      "description": "MOVE: Movement of the hand with an object. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "D",
+      "description": "DISENGAGE: To break contact between one object and another. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "T",
+      "description": "TURN: Movement of the hand, wrist, and forearm about the long axis of the forearm. (Principal MTM-1 motion). Also, TURN BODY (MTM-1 Body Motion).",
+      "category": "MTM-1 Principal Motion / MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AP",
+      "description": "APPLY PRESSURE: To exert force upon an object. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ET",
+      "description": "EYE ACTION. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "EF",
+      "description": "EYE ACTION. (Principal MTM-1 motion).",
+      "category": "MTM-1 Principal Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FM",
+      "description": "FOOT MOTION. (MTM-1 Body motion).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "foot",
+      "difficulty": null
+    },
+    {
+      "code": "LM",
+      "description": "LEG MOTION. (MTM-1 Body motion).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": "leg",
+      "difficulty": null
+    },
+    {
+      "code": "SS",
+      "description": "SIDESTEP. (MTM-1 Body motion).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "S MEK",
+      "description": "STOOP OR KNEEL ON ONE KNEE. (MTM-1 Body motion variant of B).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AS",
+      "description": "ARISE FROM ONE KNEE. (MTM-1 Body motion variant of AB).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AMEK",
+      "description": "ARISE FROM ONE KNEE. (MTM-1 Body motion variant of AB).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "KBH",
+      "description": "KNEEL ON FLOOR BOTH KNEES. (MTM-1 Body motion).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AKBK",
+      "description": "ARISE FROM FLOOR ON BOTH KNEES. (MTM-1 Body motion).",
+      "category": "MTM-1 Body Motion",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "XXX",
+      "description": "Any GET or PUT motion, of any case (difficulty), of any distance. (MTM-2 Core Data Apex)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "any"
+    },
+    {
+      "code": "GXX",
+      "description": "Any GET motion, of any case (difficulty), of any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "any"
+    },
+    {
+      "code": "PXX",
+      "description": "Any PUT motion, of any case (difficulty), of any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "any"
+    },
+    {
+      "code": "GEX",
+      "description": "GET motion, easy, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "easy"
+    },
+    {
+      "code": "GDX",
+      "description": "GET motion, difficult, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "difficult"
+    },
+    {
+      "code": "PEX",
+      "description": "PUT motion, easy, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "easy"
+    },
+    {
+      "code": "PDX",
+      "description": "PUT motion, difficult, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GAX",
+      "description": "GET motion, easy, any case, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "easy"
+    },
+    {
+      "code": "GBX",
+      "description": "GET motion, difficult, any case, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "difficult"
+    },
+    {
+      "code": "GCX",
+      "description": "GET motion, complex, any case, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "complex"
+    },
+    {
+      "code": "PAX",
+      "description": "PUT motion, easy, any case, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "easy"
+    },
+    {
+      "code": "PBX",
+      "description": "PUT motion, difficult, any case, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "difficult"
+    },
+    {
+      "code": "PCX",
+      "description": "PUT motion, complex, any case, any distance. (MTM-2 Core Data)",
+      "category": "MTM-2 Core Data",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": "complex"
+    },
+    {
+      "code": "Wri",
+      "description": "Write letters or figures under 2.5 cm in size.",
+      "category": "MTM Clerical Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "Rea",
+      "description": "Read.",
+      "category": "MTM Clerical Elements",
+      "time_tmu": null,
+      "time_seconds": null,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MG2T",
+      "description": "Match & Get 2 parts Together",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 76,
+      "time_seconds": 2.736,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MG2S",
+      "description": "Match & Get 2 parts Separately",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 107,
+      "time_seconds": 3.852,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FOOT",
+      "description": "Match parts to FOOT (without obtain)",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 38,
+      "time_seconds": 1.368,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MAPE",
+      "description": "Match & Add Part with 1 Hand (Easy)",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 50,
+      "time_seconds": 1.8,
+      "distance_cm": null,
+      "hand": "1 Hand",
+      "difficulty": "Easy"
+    },
+    {
+      "code": "MAP1",
+      "description": "Match & Add Part with 1 hand",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 56,
+      "time_seconds": 2.016,
+      "distance_cm": null,
+      "hand": "1 hand",
+      "difficulty": null
+    },
+    {
+      "code": "MAP2",
+      "description": "Match & Add Part with 2 hands",
+      "category": "Obtain and Match Part or Parts",
+      "time_tmu": 69,
+      "time_seconds": 2.484,
+      "distance_cm": null,
+      "hand": "2 hands",
+      "difficulty": null
+    },
+    {
+      "code": "AM2P",
+      "description": "Align & Match 2 Parts",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 61,
+      "time_seconds": 2.196,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AJPT",
+      "description": "Adjust 1 Part (Top)",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 43,
+      "time_seconds": 1.548,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "ARPN",
+      "description": "Align & Reposition assembly under foot",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 75,
+      "time_seconds": 2.7,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH",
+      "description": "Align or Adjust part(s) by Pushing or sliding",
+      "category": "Aligning and Adjusting",
+      "time_tmu": 24,
+      "time_seconds": 0.864,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FFLD",
+      "description": "Form Fold",
+      "category": "Forming Shapes",
+      "time_tmu": 43,
+      "time_seconds": 1.548,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FCRS",
+      "description": "Form Crease in folded part",
+      "category": "Forming Shapes",
+      "time_tmu": 28,
+      "time_seconds": 1.008,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "FUNF",
+      "description": "Form Unfold or layout",
+      "category": "Forming Shapes",
+      "time_tmu": 23,
+      "time_seconds": 0.828,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCUT",
+      "description": "Trim - Cut with scissors (1st)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 50,
+      "time_seconds": 1.8,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TCAT",
+      "description": "Trim - Cut with scissors (Additional)",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 25,
+      "time_seconds": 0.9,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TBLD",
+      "description": "Trim - Cut thread with Fixed Blade",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 33,
+      "time_seconds": 1.188,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "TDCH",
+      "description": "Trim - Dechain parts with scissors",
+      "category": "Trimming and Tool Use",
+      "time_tmu": 49,
+      "time_seconds": 1.764,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "APSH",
+      "description": "Aside - Push away (sliding)",
+      "category": "Asiding",
+      "time_tmu": 24,
+      "time_seconds": 0.864,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AS1H",
+      "description": "Aside part with 1 Hand",
+      "category": "Asiding",
+      "time_tmu": 23,
+      "time_seconds": 0.828,
+      "distance_cm": null,
+      "hand": "1 Hand",
+      "difficulty": null
+    },
+    {
+      "code": "AS2H",
+      "description": "Aside part with 2 Hands",
+      "category": "Asiding",
+      "time_tmu": 42,
+      "time_seconds": 1.512,
+      "distance_cm": null,
+      "hand": "2 Hands",
+      "difficulty": null
+    },
+    {
+      "code": "MS1A",
+      "description": "Machine Sew 1cm approximately greater than 1cm",
+      "category": "Machine Handling",
+      "time_tmu": 17,
+      "time_seconds": 0.612,
+      "distance_cm": 1,
+      "hand": null,
+      "difficulty": "approximately greater than 1cm"
+    },
+    {
+      "code": "MS1B",
+      "description": "Machine Sew 1cm accurately within 1cm",
+      "category": "Machine Handling",
+      "time_tmu": 26,
+      "time_seconds": 0.936,
+      "distance_cm": 1,
+      "hand": null,
+      "difficulty": "accurately within 1cm"
+    },
+    {
+      "code": "MS1C",
+      "description": "Machine Sew 1cm precisely within 1/2 cm",
+      "category": "Machine Handling",
+      "time_tmu": 37,
+      "time_seconds": 1.332,
+      "distance_cm": 1,
+      "hand": null,
+      "difficulty": "precisely within 1/2 cm"
+    },
+    {
+      "code": "MHDW",
+      "description": "Machine Handwheel to raise/lower needle",
+      "category": "Machine Handling",
+      "time_tmu": 46,
+      "time_seconds": 1.656,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MBTB",
+      "description": "Machine Backtack at Beginning (lever)",
+      "category": "Machine Handling",
+      "time_tmu": 34,
+      "time_seconds": 1.224,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MBTE",
+      "description": "Machine Backtack at End (lever)",
+      "category": "Machine Handling",
+      "time_tmu": 37,
+      "time_seconds": 1.332,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MABT",
+      "description": "Machine Backtack (Automatic)",
+      "category": "Machine Handling",
+      "time_tmu": 10,
+      "time_seconds": 0.36,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MBBT",
+      "description": "Machine Backtack (Button)",
+      "category": "Machine Handling",
+      "time_tmu": 24,
+      "time_seconds": 0.864,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "MFBT",
+      "description": "Machine Backtack (Foot)",
+      "category": "Machine Handling",
+      "time_tmu": 18,
+      "time_seconds": 0.648,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GP1E",
+      "description": "Get Part with 1 Hand (Easy)",
+      "category": "Get and Put Data",
+      "time_tmu": 14,
+      "time_seconds": 0.504,
+      "distance_cm": null,
+      "hand": "1 Hand",
+      "difficulty": "Easy"
+    },
+    {
+      "code": "GP1H",
+      "description": "Get Part with 1 Hand",
+      "category": "Get and Put Data",
+      "time_tmu": 20,
+      "time_seconds": 0.72,
+      "distance_cm": null,
+      "hand": "1 Hand",
+      "difficulty": null
+    },
+    {
+      "code": "GP2H",
+      "description": "Get Part with 2 Hands",
+      "category": "Get and Put Data",
+      "time_tmu": 33,
+      "time_seconds": 1.188,
+      "distance_cm": null,
+      "hand": "2 Hands",
+      "difficulty": null
+    },
+    {
+      "code": "GPCO",
+      "description": "Get Part Contact Only",
+      "category": "Get and Put Data",
+      "time_tmu": 9,
+      "time_seconds": 0.324,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPOH",
+      "description": "Get Part from Other Hand",
+      "category": "Get and Put Data",
+      "time_tmu": 6,
+      "time_seconds": 0.216,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "GPAG",
+      "description": "Get Part by Adjusting Grasp",
+      "category": "Get and Put Data",
+      "time_tmu": 10,
+      "time_seconds": 0.36,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPAL",
+      "description": "Put Part to Approximate Location",
+      "category": "Get and Put Data",
+      "time_tmu": 10,
+      "time_seconds": 0.36,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPOH",
+      "description": "Put Part to Other Hand",
+      "category": "Get and Put Data",
+      "time_tmu": 6,
+      "time_seconds": 0.216,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPST",
+      "description": "Put Part onto Stack",
+      "category": "Get and Put Data",
+      "time_tmu": 14,
+      "time_seconds": 0.504,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL1",
+      "description": "Put Part Locate once",
+      "category": "Get and Put Data",
+      "time_tmu": 27,
+      "time_seconds": 0.972,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "PPL2",
+      "description": "Put Part Locate twice",
+      "category": "Get and Put Data",
+      "time_tmu": 47,
+      "time_seconds": 1.692,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "F",
+      "description": "Foot or short leg motion",
+      "category": "Additional MTM Elements",
+      "time_tmu": 9,
+      "time_seconds": 0.324,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "P",
+      "description": "Pace or step to move body",
+      "category": "Additional MTM Elements",
+      "time_tmu": 18,
+      "time_seconds": 0.648,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "B",
+      "description": "Bend (and arise)",
+      "category": "Additional MTM Elements",
+      "time_tmu": 61,
+      "time_seconds": 2.196,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "BD",
+      "description": "Bend Down",
+      "category": "Additional MTM Elements",
+      "time_tmu": 29,
+      "time_seconds": 1.044,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "AB",
+      "description": "Arise from Bending",
+      "category": "Additional MTM Elements",
+      "time_tmu": 32,
+      "time_seconds": 1.152,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "SIT",
+      "description": "Sit",
+      "category": "Additional MTM Elements",
+      "time_tmu": 35,
+      "time_seconds": 1.26,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "STD",
+      "description": "Stand",
+      "category": "Additional MTM Elements",
+      "time_tmu": 44,
+      "time_seconds": 1.584,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "E",
+      "description": "Eye action (simple binary checks)",
+      "category": "Additional MTM Elements",
+      "time_tmu": 7,
+      "time_seconds": 0.252,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "C",
+      "description": "Crank",
+      "category": "Additional MTM Elements",
+      "time_tmu": 15,
+      "time_seconds": 0.54,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "R",
+      "description": "Regrasp",
+      "category": "Additional MTM Elements",
+      "time_tmu": 6,
+      "time_seconds": 0.216,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "A",
+      "description": "Apply pressure",
+      "category": "Additional MTM Elements",
+      "time_tmu": 14,
+      "time_seconds": 0.504,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WW",
+      "description": "Write a Word",
+      "category": "Clerical Data",
+      "time_tmu": 85,
+      "time_seconds": 3.06,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WL",
+      "description": "Write a Letter",
+      "category": "Clerical Data",
+      "time_tmu": 25,
+      "time_seconds": 0.9,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WD",
+      "description": "Write a Digit or number",
+      "category": "Clerical Data",
+      "time_tmu": 17,
+      "time_seconds": 0.612,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "WP",
+      "description": "Write a Punctuation mark",
+      "category": "Clerical Data",
+      "time_tmu": 10,
+      "time_seconds": 0.36,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    },
+    {
+      "code": "RW",
+      "description": "Read a Word",
+      "category": "Clerical Data",
+      "time_tmu": 5,
+      "time_seconds": 0.18,
+      "distance_cm": null,
+      "hand": null,
+      "difficulty": null
+    }
+  ]
+}

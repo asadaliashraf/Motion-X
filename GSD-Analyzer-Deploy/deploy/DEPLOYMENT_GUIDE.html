@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GSD Analyzer - Deployment Guide</title>
+<style>
+  @media print {
+    body { font-size: 11pt; }
+    .page-break { page-break-before: always; }
+    h1 { font-size: 20pt; }
+    h2 { font-size: 14pt; }
+    h3 { font-size: 12pt; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    background: #fff;
+  }
+  h1 {
+    text-align: center;
+    color: #1a1a2e;
+    font-size: 28px;
+    margin-bottom: 5px;
+    border-bottom: 3px solid #0f3460;
+    padding-bottom: 15px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+  h2 {
+    color: #0f3460;
+    font-size: 18px;
+    margin-top: 35px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #e8f0fe;
+    border-left: 4px solid #0f3460;
+  }
+  h3 {
+    color: #16537e;
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  p { margin-bottom: 10px; }
+  ul, ol {
+    margin-left: 25px;
+    margin-bottom: 12px;
+  }
+  li { margin-bottom: 6px; }
+  code {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 15px 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 10px 0 15px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  pre .comment { color: #6a9955; }
+  pre .highlight { color: #4ec9b0; font-weight: bold; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 13px;
+  }
+  th {
+    background: #0f3460;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+  }
+  tr:nth-child(even) { background: #f8f9fa; }
+  .warning {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-left: 4px solid #ffc107;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
+  .warning::before {
+    content: "⚠ ";
+    font-weight: bold;
+  }
+  .info {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    border-left: 4px solid #17a2b8;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
+  .info::before {
+    content: "ℹ ";
+    font-weight: bold;
+  }
+  .success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-left: 4px solid #28a745;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
+  .success::before {
+    content: "✓ ";
+    font-weight: bold;
+  }
+  .checklist {
+    list-style: none;
+    margin-left: 10px;
+  }
+  .checklist li::before {
+    content: "☐ ";
+    font-size: 16px;
+  }
+  .toc {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 20px 30px;
+    border-radius: 6px;
+    margin: 20px 0;
+  }
+  .toc ul { list-style: none; margin-left: 0; }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: #0f3460; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .step-num {
+    display: inline-block;
+    background: #0f3460;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 6px;
+  }
+  footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 2px solid #dee2e6;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<h1>GSD Analyzer</h1>
+<p class="subtitle">Production Deployment Guide for Windows Server &mdash; v2.0</p>
+
+<div class="toc">
+  <strong>Table of Contents</strong>
+  <ul>
+    <li>1. <a href="#overview">System Overview</a></li>
+    <li>2. <a href="#requirements">Server Requirements</a></li>
+    <li>3. <a href="#prerequisites">Install Prerequisites</a></li>
+    <li>4. <a href="#deploy">Run Automated Deployment</a></li>
+    <li>5. <a href="#verify">Verify Installation</a></li>
+    <li>6. <a href="#management">Service Management</a></li>
+    <li>7. <a href="#updating">Updating the Application</a></li>
+    <li>8. <a href="#troubleshooting">Troubleshooting</a></li>
+    <li>9. <a href="#uninstall">Uninstall</a></li>
+  </ul>
+</div>
+
+<!-- ============================================ -->
+<h2 id="overview">1. System Overview</h2>
+
+<p>GSD Analyzer is a web-based application for AI-powered motion analysis using the GSD (General Sewing Data) standard. It consists of:</p>
+
+<table>
+  <tr><th>Component</th><th>Technology</th><th>Description</th></tr>
+  <tr><td><strong>Backend API</strong></td><td>Python + FastAPI</td><td>REST API server, video processing, AI analysis</td></tr>
+  <tr><td><strong>Frontend UI</strong></td><td>React + TypeScript</td><td>Web interface (served by backend)</td></tr>
+  <tr><td><strong>Database</strong></td><td>MS SQL Server</td><td>Session data, analysis results, user accounts</td></tr>
+  <tr><td><strong>AI Engine</strong></td><td>Google Gemini API</td><td>Video analysis and motion recognition</td></tr>
+  <tr><td><strong>Video Processing</strong></td><td>ffmpeg + MediaPipe</td><td>Video encoding and hand tracking</td></tr>
+</table>
+
+<p><strong>Architecture Diagram:</strong></p>
+<pre>
+  Users (Browser)
+       |
+       | HTTP :8000
+       v
+  +-------------------+       +------------------+
+  |   FastAPI Server   | ----> |  MS SQL Server   |
+  |  (Backend + SPA)   |      |  (GSDAnalyzer DB)|
+  +-------------------+       +------------------+
+       |
+       | HTTPS API
+       v
+  +-------------------+
+  | Google Gemini API  |
+  +-------------------+
+</pre>
+
+<!-- ============================================ -->
+<h2 id="requirements">2. Server Requirements</h2>
+
+<h3>Hardware (Minimum)</h3>
+<table>
+  <tr><th>Resource</th><th>Minimum</th><th>Recommended</th></tr>
+  <tr><td>CPU</td><td>2 cores</td><td>4+ cores</td></tr>
+  <tr><td>RAM</td><td>4 GB</td><td>8+ GB</td></tr>
+  <tr><td>Disk</td><td>20 GB free</td><td>50+ GB (for video storage)</td></tr>
+  <tr><td>OS</td><td colspan="2">Windows Server 2016/2019/2022 or Windows 10/11 Pro</td></tr>
+</table>
+
+<h3>Network</h3>
+<ul>
+  <li>Port <strong>8000</strong> (or custom) open for inbound TCP connections</li>
+  <li>Outbound HTTPS access to <code>generativelanguage.googleapis.com</code> (Gemini API)</li>
+</ul>
+
+<!-- ============================================ -->
+<h2 id="prerequisites">3. Install Prerequisites</h2>
+
+<p>Install the following <strong>before</strong> running the deployment script. Use the checklist below:</p>
+
+<ul class="checklist">
+  <li><strong>Python 3.10 or higher</strong></li>
+  <li><strong>Node.js 18 or higher (LTS)</strong></li>
+  <li><strong>MS SQL Server Express</strong></li>
+  <li><strong>ODBC Driver 17 (or 18) for SQL Server</strong></li>
+  <li><strong>ffmpeg</strong></li>
+  <li><strong>NSSM (Non-Sucking Service Manager)</strong></li>
+</ul>
+
+<!-- Python -->
+<h3><span class="step-num">1</span> Python 3.10+</h3>
+<p>Download from <code>https://www.python.org/downloads/</code></p>
+<div class="warning">During installation, check <strong>"Add Python to PATH"</strong> — this is critical!</div>
+<p>Verify:</p>
+<pre>python --version
+<span class="comment"># Expected: Python 3.10.x or higher</span></pre>
+
+<!-- Node.js -->
+<h3><span class="step-num">2</span> Node.js 18+ (LTS)</h3>
+<p>Download from <code>https://nodejs.org/</code> — choose the <strong>LTS</strong> version.</p>
+<p>Verify:</p>
+<pre>node --version
+<span class="comment"># Expected: v18.x.x or higher</span></pre>
+
+<!-- SQL Server -->
+<h3><span class="step-num">3</span> MS SQL Server Express</h3>
+<p>If not already installed, download from:<br>
+<code>https://www.microsoft.com/en-us/sql-server/sql-server-downloads</code></p>
+<p>Choose <strong>Express</strong> edition (free). During setup:</p>
+<ul>
+  <li>Select <strong>Windows Authentication</strong> mode</li>
+  <li>Note the instance name (default: <code>SQLEXPRESS</code>)</li>
+</ul>
+<p>Verify:</p>
+<pre>sqlcmd -S localhost\SQLEXPRESS -Q "SELECT @@VERSION" -C
+<span class="comment"># Should show SQL Server version info</span></pre>
+
+<!-- ODBC -->
+<h3><span class="step-num">4</span> ODBC Driver 17 for SQL Server</h3>
+<p>Download from:<br>
+<code>https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server</code></p>
+<div class="info">Driver 17 is recommended. Driver 18 also works (you'll specify this during deployment).</div>
+
+<!-- ffmpeg -->
+<h3><span class="step-num">5</span> ffmpeg</h3>
+<p>Download from <code>https://www.gyan.dev/ffmpeg/builds/</code> — get <strong>"ffmpeg-release-essentials.zip"</strong></p>
+<ol>
+  <li>Extract to <code>C:\Tools\ffmpeg\</code></li>
+  <li>Add <code>C:\Tools\ffmpeg\bin</code> to the system <strong>PATH</strong> environment variable</li>
+</ol>
+<p>Verify:</p>
+<pre>ffmpeg -version
+<span class="comment"># Should show ffmpeg version info</span></pre>
+
+<!-- NSSM -->
+<h3><span class="step-num">6</span> NSSM</h3>
+<p>Download from <code>https://nssm.cc/download</code></p>
+<ol>
+  <li>Extract the ZIP to <code>C:\Tools\nssm\</code></li>
+  <li>Note the path: <code>C:\Tools\nssm\win64\nssm.exe</code></li>
+</ol>
+<p>Verify:</p>
+<pre>C:\Tools\nssm\win64\nssm.exe version</pre>
+
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h2 id="deploy">4. Run Automated Deployment</h2>
+
+<h3>Step 1: Copy Deployment Package</h3>
+<p>Copy the entire <code>GSD-Analyzer-Deploy</code> folder to the server. Place it anywhere temporarily, for example:</p>
+<pre>C:\Temp\GSD-Analyzer-Deploy\</pre>
+
+<h3>Step 2: Open Admin Command Prompt</h3>
+<p>Right-click <strong>Command Prompt</strong> → <strong>Run as administrator</strong></p>
+
+<h3>Step 3: Run the Script</h3>
+<pre>cd C:\Temp\GSD-Analyzer-Deploy\deploy
+deploy.bat</pre>
+
+<h3>Step 4: Answer the Prompts</h3>
+<p>The script will ask for configuration. Here's what each prompt means:</p>
+
+<table>
+  <tr><th style="width:200px">Prompt</th><th>What to Enter</th><th>Default</th></tr>
+  <tr>
+    <td><strong>Install directory</strong></td>
+    <td>Where the app will be permanently installed</td>
+    <td><code>C:\Apps\GSDAnalyzer</code></td>
+  </tr>
+  <tr>
+    <td><strong>Application port</strong></td>
+    <td>TCP port for the web server</td>
+    <td><code>8000</code></td>
+  </tr>
+  <tr>
+    <td><strong>SQL Server instance</strong></td>
+    <td>Your SQL Server connection string.<br>
+      Examples:<br>
+      <code>localhost\SQLEXPRESS</code><br>
+      <code>SERVERNAME\SQLEXPRESS</code><br>
+      <code>SERVERNAME</code> (default instance)</td>
+    <td><code>localhost\SQLEXPRESS</code></td>
+  </tr>
+  <tr>
+    <td><strong>Database name</strong></td>
+    <td>Name for the application database (auto-created)</td>
+    <td><code>GSDAnalyzer</code></td>
+  </tr>
+  <tr>
+    <td><strong>ODBC Driver</strong></td>
+    <td>Installed ODBC driver name</td>
+    <td><code>ODBC Driver 17 for SQL Server</code></td>
+  </tr>
+  <tr>
+    <td><strong>Gemini API Key</strong></td>
+    <td>Google Gemini API key <strong>(required)</strong><br>
+      Get from the application developer</td>
+    <td>None — must provide</td>
+  </tr>
+  <tr>
+    <td><strong>JWT Secret Key</strong></td>
+    <td>Secret for user authentication tokens.<br>
+      Press Enter to auto-generate</td>
+    <td>Auto-generated</td>
+  </tr>
+  <tr>
+    <td><strong>Path to nssm.exe</strong></td>
+    <td>Full path to the NSSM executable</td>
+    <td><code>C:\Tools\nssm\win64\nssm.exe</code></td>
+  </tr>
+  <tr>
+    <td><strong>Server IP address</strong></td>
+    <td>The server's LAN IP address that users will use to access the app.
+      The script will show available IPs.</td>
+    <td>None — must provide</td>
+  </tr>
+</table>
+
+<h3>Step 5: Wait for Completion</h3>
+<p>The script will automatically:</p>
+<ol>
+  <li>Verify all prerequisites</li>
+  <li>Copy files to the install directory</li>
+  <li>Create production environment config</li>
+  <li>Set up Python virtual environment and install dependencies</li>
+  <li>Build the React frontend</li>
+  <li>Configure SQL Server access</li>
+  <li>Install and start the Windows service</li>
+  <li>Open the firewall port</li>
+</ol>
+<p>This takes approximately <strong>5-10 minutes</strong> depending on internet speed.</p>
+
+<div class="success">When you see <strong>"DEPLOYMENT COMPLETE!"</strong> the app is ready to use.</div>
+
+<!-- ============================================ -->
+<h2 id="verify">5. Verify Installation</h2>
+
+<h3>On the Server</h3>
+<ol>
+  <li>Open a browser and navigate to <code>http://localhost:8000</code></li>
+  <li>You should see the GSD Analyzer login page</li>
+  <li>Register the first user account — this becomes the administrator</li>
+</ol>
+
+<h3>From Client Machines (on the same network)</h3>
+<ol>
+  <li>Open a browser and navigate to <code>http://SERVER_IP:8000</code></li>
+  <li>Replace <code>SERVER_IP</code> with the IP address you provided during setup</li>
+</ol>
+
+<h3>Quick Test</h3>
+<ol>
+  <li>Log in to the application</li>
+  <li>Upload a short video clip (under 30 seconds)</li>
+  <li>Run detection and analysis</li>
+  <li>Verify GSD codes are returned</li>
+</ol>
+
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h2 id="management">6. Service Management</h2>
+
+<p>The application runs as a Windows service called <strong>GSDAnalyzer</strong>. Manage it with these commands (run as Administrator):</p>
+
+<table>
+  <tr><th>Action</th><th>Command</th></tr>
+  <tr><td>Start</td><td><code>C:\Tools\nssm\win64\nssm.exe start GSDAnalyzer</code></td></tr>
+  <tr><td>Stop</td><td><code>C:\Tools\nssm\win64\nssm.exe stop GSDAnalyzer</code></td></tr>
+  <tr><td>Restart</td><td><code>C:\Tools\nssm\win64\nssm.exe restart GSDAnalyzer</code></td></tr>
+  <tr><td>Check Status</td><td><code>C:\Tools\nssm\win64\nssm.exe status GSDAnalyzer</code></td></tr>
+  <tr><td>View Logs</td><td><code>type C:\Apps\GSDAnalyzer\logs\stderr.log</code></td></tr>
+  <tr><td>Edit Config</td><td><code>notepad C:\Apps\GSDAnalyzer\backend\.env</code></td></tr>
+</table>
+
+<div class="info">The service starts automatically when the server boots. It will also auto-restart if it crashes.</div>
+
+<h3>Log Files</h3>
+<table>
+  <tr><th>File</th><th>Contents</th></tr>
+  <tr><td><code>logs\stdout.log</code></td><td>Standard output (access logs)</td></tr>
+  <tr><td><code>logs\stderr.log</code></td><td>Errors and startup messages</td></tr>
+</table>
+<p>Logs auto-rotate when they reach 10 MB.</p>
+
+<!-- ============================================ -->
+<h2 id="updating">7. Updating the Application</h2>
+
+<p>When a new version is provided:</p>
+<ol>
+  <li>Stop the service:
+    <pre>C:\Tools\nssm\win64\nssm.exe stop GSDAnalyzer</pre>
+  </li>
+  <li>Backup the current install (optional):
+    <pre>xcopy C:\Apps\GSDAnalyzer C:\Apps\GSDAnalyzer-backup\ /E /I /Y</pre>
+  </li>
+  <li>Copy new <code>backend\</code> files (except <code>.env</code>, <code>uploads\</code>, <code>venv\</code>)</li>
+  <li>Copy new <code>frontend\</code> files (except <code>node_modules\</code>)</li>
+  <li>Rebuild frontend:
+    <pre>cd C:\Apps\GSDAnalyzer\frontend
+npm install
+npm run build</pre>
+  </li>
+  <li>Update Python packages if requirements changed:
+    <pre>cd C:\Apps\GSDAnalyzer\backend
+venv\Scripts\activate.bat
+pip install -r requirements.txt</pre>
+  </li>
+  <li>Start the service:
+    <pre>C:\Tools\nssm\win64\nssm.exe start GSDAnalyzer</pre>
+  </li>
+</ol>
+
+<!-- ============================================ -->
+<h2 id="troubleshooting">8. Troubleshooting</h2>
+
+<h3>Service Won't Start</h3>
+<p>Check the error log:</p>
+<pre>type C:\Apps\GSDAnalyzer\logs\stderr.log</pre>
+<p>Common causes:</p>
+<ul>
+  <li><strong>Port in use</strong> — another app is using port 8000. Change the port in <code>.env</code></li>
+  <li><strong>SQL Server not accessible</strong> — verify SQL Server service is running</li>
+  <li><strong>Missing dependencies</strong> — run <code>pip install -r requirements.txt</code> in the venv</li>
+</ul>
+
+<h3>Can't Connect from Other Computers</h3>
+<ul>
+  <li>Verify firewall rule: <code>netsh advfirewall firewall show rule name="GSD Analyzer"</code></li>
+  <li>Verify server IP: <code>ipconfig</code></li>
+  <li>Try pinging the server from the client machine</li>
+  <li>Check if Windows Defender or antivirus is blocking connections</li>
+</ul>
+
+<h3>Database Connection Error</h3>
+<ul>
+  <li>Verify SQL Server is running: Open <code>services.msc</code> → find "SQL Server (SQLEXPRESS)"</li>
+  <li>Test connection: <code>sqlcmd -S localhost\SQLEXPRESS -Q "SELECT 1" -C</code></li>
+  <li>Check SYSTEM account access:
+    <pre>sqlcmd -S localhost\SQLEXPRESS -C -Q "SELECT name FROM sys.server_principals WHERE name='NT AUTHORITY\SYSTEM'"</pre>
+  </li>
+</ul>
+
+<h3>Run Manually for Debugging</h3>
+<p>If the service won't start, run the app manually to see the full error:</p>
+<pre>cd C:\Apps\GSDAnalyzer\backend
+venv\Scripts\activate.bat
+python main.py</pre>
+
+<h3>Gemini API Errors</h3>
+<ul>
+  <li>Verify the API key is correct in <code>.env</code></li>
+  <li>Ensure the server has outbound internet access</li>
+  <li>Check if the Gemini API quota has been exceeded</li>
+</ul>
+
+<!-- ============================================ -->
+<h2 id="uninstall">9. Uninstall</h2>
+<p>Run the uninstall script as Administrator:</p>
+<pre>cd C:\Temp\GSD-Analyzer-Deploy\deploy
+uninstall.bat</pre>
+<p>The script will ask whether to:</p>
+<ul>
+  <li>Stop and remove the Windows service</li>
+  <li>Delete application files</li>
+  <li>Drop the database</li>
+</ul>
+
+<!-- ============================================ -->
+<footer>
+  <p>GSD Analyzer v2.0 &mdash; Deployment Guide</p>
+  <p>For technical support, contact the application developer.</p>
+</footer>
+
+</body>
+</html>

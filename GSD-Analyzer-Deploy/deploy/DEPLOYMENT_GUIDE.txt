@@ -1,0 +1,187 @@
+==============================================================================
+  GSD Analyzer - Deployment Guide for IT Administrator
+==============================================================================
+
+This guide helps you deploy the GSD Analyzer application on a Windows Server.
+Most steps are automated by the deploy.bat script.
+
+------------------------------------------------------------------------------
+  STEP 1: Install Prerequisites (Manual - Before Running Script)
+------------------------------------------------------------------------------
+
+Install the following on the Windows Server:
+
+  1. Python 3.10+
+     - Download: https://www.python.org/downloads/
+     - IMPORTANT: Check "Add Python to PATH" during installation
+     - Verify: python --version
+
+  2. Node.js 18+ (LTS recommended)
+     - Download: https://nodejs.org/
+     - Verify: node --version
+
+  3. MS SQL Server Express (if not already installed)
+     - Download: https://www.microsoft.com/en-us/sql-server/sql-server-downloads
+     - Choose "Express" edition (free)
+     - Enable Windows Authentication during setup
+     - Verify: sqlcmd -S localhost\SQLEXPRESS -Q "SELECT 1" -C
+
+  4. ODBC Driver 17 for SQL Server
+     - Download: https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server
+     - Verify: Check "ODBC Data Sources" in Windows
+
+  5. ffmpeg
+     - Download: https://www.gyan.dev/ffmpeg/builds/
+     - Get "ffmpeg-release-essentials.zip"
+     - Extract to C:\Tools\ffmpeg\
+     - Add C:\Tools\ffmpeg\bin to system PATH
+     - Verify: ffmpeg -version
+
+  6. NSSM (Non-Sucking Service Manager)
+     - Download: https://nssm.cc/download
+     - Extract to C:\Tools\nssm\
+     - Note the path to win64\nssm.exe
+     - Verify: C:\Tools\nssm\win64\nssm.exe version
+
+------------------------------------------------------------------------------
+  STEP 2: Prepare the Deployment Package
+------------------------------------------------------------------------------
+
+Copy the entire "GSD Analyzer version 2" folder to the server.
+You can use USB drive, network share, or remote desktop.
+
+Place it anywhere temporarily (e.g., C:\Temp\GSDAnalyzer-deploy\)
+
+------------------------------------------------------------------------------
+  STEP 3: Run the Automated Deployment Script
+------------------------------------------------------------------------------
+
+  1. Open Command Prompt as Administrator
+     (Right-click > Run as administrator)
+
+  2. Navigate to the deploy folder:
+     cd "C:\Temp\GSDAnalyzer-deploy\deploy"
+
+  3. Run the script:
+     deploy.bat
+
+  4. The script will ask for:
+
+     +----------------------+------------------------------------------+
+     | Prompt               | What to Enter                            |
+     +----------------------+------------------------------------------+
+     | Install directory    | Where to install the app permanently     |
+     |                      | Default: C:\Apps\GSDAnalyzer             |
+     +----------------------+------------------------------------------+
+     | Application port     | Port for the web server                  |
+     |                      | Default: 8000                            |
+     +----------------------+------------------------------------------+
+     | SQL Server instance  | Your SQL Server connection string        |
+     |                      | Default: localhost\SQLEXPRESS             |
+     |                      | Could be: SERVERNAME\SQLEXPRESS          |
+     |                      | or just: SERVERNAME (for default inst.)  |
+     +----------------------+------------------------------------------+
+     | Database name        | Name for the application database        |
+     |                      | Default: GSDAnalyzer                     |
+     +----------------------+------------------------------------------+
+     | ODBC Driver          | SQL Server ODBC driver name              |
+     |                      | Default: ODBC Driver 17 for SQL Server   |
+     |                      | Could be: ODBC Driver 18 for SQL Server  |
+     +----------------------+------------------------------------------+
+     | Gemini API Key       | API key for Google Gemini AI             |
+     |                      | (Required - get from the app developer)  |
+     +----------------------+------------------------------------------+
+     | JWT Secret Key       | Secret key for user authentication       |
+     |                      | Press Enter for auto-generated key       |
+     +----------------------+------------------------------------------+
+     | Path to nssm.exe     | Where you extracted NSSM                 |
+     |                      | Default: C:\Tools\nssm\win64\nssm.exe   |
+     +----------------------+------------------------------------------+
+     | Server IP address    | The server's IP that users will connect  |
+     |                      | to (script shows available IPs)          |
+     +----------------------+------------------------------------------+
+
+  5. Review the summary and type Y to proceed
+
+  6. Wait for the script to complete (5-10 minutes)
+
+------------------------------------------------------------------------------
+  STEP 4: Verify Deployment
+------------------------------------------------------------------------------
+
+  1. On the server, open a browser:
+     http://localhost:8000
+
+  2. From another computer on the network:
+     http://SERVER_IP:8000
+
+  3. Register the first user account (this becomes the admin)
+
+  4. Test: Upload a short video and run analysis
+
+------------------------------------------------------------------------------
+  TROUBLESHOOTING
+------------------------------------------------------------------------------
+
+  Problem: Service won't start
+  Solution: Check logs at C:\Apps\GSDAnalyzer\logs\stderr.log
+            Common causes:
+            - Port already in use (change APP_PORT)
+            - SQL Server not accessible
+            - Python dependencies missing
+
+  Problem: Can't connect from other computers
+  Solution: - Check firewall: netsh advfirewall firewall show rule name="GSD Analyzer"
+            - Check server IP: ipconfig
+            - Try pinging the server from client machine
+
+  Problem: Database connection error
+  Solution: - Verify SQL Server is running: services.msc > SQL Server (SQLEXPRESS)
+            - Test connection: sqlcmd -S localhost\SQLEXPRESS -Q "SELECT 1" -C
+            - Check SYSTEM has access:
+              sqlcmd -S localhost\SQLEXPRESS -C -Q "SELECT name FROM sys.server_principals WHERE name='NT AUTHORITY\SYSTEM'"
+
+  Problem: "Application startup failed" in logs
+  Solution: - Run manually to see full error:
+              cd C:\Apps\GSDAnalyzer\backend
+              venv\Scripts\activate.bat
+              python main.py
+
+------------------------------------------------------------------------------
+  MANAGEMENT COMMANDS (run as Administrator)
+------------------------------------------------------------------------------
+
+  Start service:    C:\Tools\nssm\win64\nssm.exe start GSDAnalyzer
+  Stop service:     C:\Tools\nssm\win64\nssm.exe stop GSDAnalyzer
+  Restart service:  C:\Tools\nssm\win64\nssm.exe restart GSDAnalyzer
+  Check status:     C:\Tools\nssm\win64\nssm.exe status GSDAnalyzer
+  View logs:        type C:\Apps\GSDAnalyzer\logs\stderr.log
+  Edit config:      notepad C:\Apps\GSDAnalyzer\backend\.env
+  Uninstall:        C:\Tools\nssm\win64\nssm.exe remove GSDAnalyzer confirm
+
+  After editing .env, restart the service for changes to take effect.
+
+------------------------------------------------------------------------------
+  UPDATING THE APPLICATION
+------------------------------------------------------------------------------
+
+  1. Stop the service:
+     C:\Tools\nssm\win64\nssm.exe stop GSDAnalyzer
+
+  2. Copy new backend files to C:\Apps\GSDAnalyzer\backend\
+     Copy new frontend files to C:\Apps\GSDAnalyzer\frontend\
+
+  3. Rebuild frontend:
+     cd C:\Apps\GSDAnalyzer\frontend
+     npm install
+     npm run build
+
+  4. Install any new Python dependencies:
+     cd C:\Apps\GSDAnalyzer\backend
+     venv\Scripts\activate.bat
+     pip install -r requirements.txt
+
+  5. Restart:
+     C:\Tools\nssm\win64\nssm.exe start GSDAnalyzer
+
+==============================================================================
