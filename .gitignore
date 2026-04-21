@@ -1,0 +1,48 @@
+# Environment & secrets
+backend/.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Uploads & outputs (large files)
+backend/uploads/
+backend/outputs/
+logs/
+
+# MediaPipe model (large binary - 7.8MB)
+backend/core/hand_landmarker.task
+
+# Learning corrections (runtime data)
+backend/learned_corrections.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Junk files in root
+=2.0.0
+=5.0.0
+
+# Claude internal
+.claude/
