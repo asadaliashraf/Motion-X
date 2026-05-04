@@ -1,8 +1,10 @@
 """
-Authentication endpoints - register, login, refresh, profile, admin user management.
+Authentication endpoints - register, login, refresh, logout, profile, admin user management.
 """
 import asyncio
-from fastapi import APIRouter, HTTPException, Depends
+import logging
+from datetime import datetime, timedelta
+from fastapi import APIRouter, HTTPException, Depends, Request
 from typing import List
 
 from models.schemas import (
@@ -11,13 +13,17 @@ from models.schemas import (
     AdminUpdateUserRequest,
 )
 from services.auth_service import (
-    get_user_by_email, create_user, count_users, verify_password,
+    get_user_by_email, create_user_atomic, verify_password,
     create_access_token, create_refresh_token, decode_token,
     get_user_by_id, hash_password, update_user_profile,
     update_user_password, list_all_users, update_user_role,
     deactivate_user, get_current_user, require_role,
+    revoke_token, is_token_revoked, validate_password_strength,
+    purge_expired_revoked_tokens,
 )
+import config
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -33,19 +39,28 @@ def _user_response(user) -> UserResponse:
 
 
 @router.post("/register", response_model=TokenResponse)
-async def register(req: RegisterRequest):
+async def register(request: Request, req: RegisterRequest):
     """Register a new user. First user automatically becomes admin."""
+    # Password complexity check
+    try:
+        validate_password_strength(req.password)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
     existing = await asyncio.to_thread(get_user_by_email, req.email.lower().strip())
     if existing:
-        raise HTTPException(400, "Email already registered")
+        raise HTTPException(400, "Registration failed. Please check your details.")
 
-    user_count = await asyncio.to_thread(count_users)
-    role = "admin" if user_count == 0 else "analyst"
-
-    user = await asyncio.to_thread(create_user, req.email, req.password, req.full_name, role)
+    try:
+        user = await asyncio.to_thread(
+            create_user_atomic, req.email, req.password, req.full_name
+        )
+    except Exception:
+        raise HTTPException(400, "Registration failed. Email may already be in use.")
 
     access_token = create_access_token(user.id, user.role)
     refresh_token = create_refresh_token(user.id)
+    logger.info("user_registered user_id=%s role=%s ip=%s", user.id, user.role, request.client.host)
 
     return TokenResponse(
         access_token=access_token,
@@ -55,24 +70,40 @@ async def register(req: RegisterRequest):
 
 
 @router.post("/login", response_model=TokenResponse)
-async def login(req: LoginRequest):
+async def login(request: Request, req: LoginRequest):
     """Authenticate with email and password."""
     user = await asyncio.to_thread(get_user_by_email, req.email.lower().strip())
-    if not user:
-        raise HTTPException(401, "Invalid email or password")
-    if not verify_password(req.password, user.password_hash):
+    # Constant-time path: always run verify even on missing user to prevent timing attacks
+    dummy_hash = "$2b$12$KIXBp.kCqzK5jWLHHTy3QeXFsPFv7b0G84n.f9pXVZ0PV1mTX.6Km"
+    pwd_ok = verify_password(req.password, user.password_hash if user else dummy_hash)
+
+    if not user or not pwd_ok:
+        logger.warning("login_failed email=%s ip=%s", req.email, request.client.host)
         raise HTTPException(401, "Invalid email or password")
     if not user.is_active:
         raise HTTPException(403, "Account deactivated")
 
     access_token = create_access_token(user.id, user.role)
     refresh_token = create_refresh_token(user.id)
+    logger.info("login_success user_id=%s ip=%s", user.id, request.client.host)
 
     return TokenResponse(
         access_token=access_token,
         refresh_token=refresh_token,
         user=_user_response(user),
     )
+
+
+@router.post("/logout")
+async def logout(current_user: dict = Depends(get_current_user)):
+    """Revoke the current access token immediately."""
+    jti = current_user.get("jti")
+    if jti:
+        expires_at = datetime.utcnow() + timedelta(minutes=config.ACCESS_TOKEN_EXPIRE_MINUTES)
+        await asyncio.to_thread(revoke_token, jti, expires_at)
+        await asyncio.to_thread(purge_expired_revoked_tokens)
+    logger.info("logout user_id=%s", current_user["id"])
+    return {"status": "ok", "message": "Logged out"}
 
 
 @router.post("/refresh", response_model=TokenResponse)
@@ -82,6 +113,10 @@ async def refresh(req: RefreshRequest):
     if payload.get("type") != "refresh":
         raise HTTPException(401, "Invalid refresh token")
 
+    jti = payload.get("jti")
+    if jti and await asyncio.to_thread(is_token_revoked, jti):
+        raise HTTPException(401, "Refresh token has been revoked")
+
     user_id = int(payload["sub"])
     user = await asyncio.to_thread(get_user_by_id, user_id)
     if not user:
@@ -89,12 +124,18 @@ async def refresh(req: RefreshRequest):
     if not user.is_active:
         raise HTTPException(403, "Account deactivated")
 
+    # Rotate: revoke old refresh token, issue new pair
+    if jti:
+        from datetime import datetime, timedelta
+        expires_at = datetime.utcnow() + timedelta(days=config.REFRESH_TOKEN_EXPIRE_DAYS)
+        await asyncio.to_thread(revoke_token, jti, expires_at)
+
     access_token = create_access_token(user.id, user.role)
-    refresh_token = create_refresh_token(user.id)
+    new_refresh_token = create_refresh_token(user.id)
 
     return TokenResponse(
         access_token=access_token,
-        refresh_token=refresh_token,
+        refresh_token=new_refresh_token,
         user=_user_response(user),
     )
 
@@ -129,6 +170,7 @@ async def update_profile(
     if not success:
         raise HTTPException(404, "User not found")
 
+    logger.info("profile_updated user_id=%s", current_user["id"])
     return UserResponse(
         id=current_user["id"],
         email=req.email.lower().strip(),
@@ -145,6 +187,11 @@ async def change_password(
     current_user: dict = Depends(get_current_user),
 ):
     """Change current user's password."""
+    try:
+        validate_password_strength(req.new_password)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
     user = await asyncio.to_thread(get_user_by_id, current_user["id"])
     if not user:
         raise HTTPException(404, "User not found")
@@ -153,16 +200,21 @@ async def change_password(
 
     new_hash = hash_password(req.new_password)
     await asyncio.to_thread(update_user_password, current_user["id"], new_hash)
-
+    logger.info("password_changed user_id=%s", current_user["id"])
     return {"status": "ok", "message": "Password updated"}
 
 
-# --- Admin User Management ---
+# ─── Admin User Management ────────────────────────────────────────────────────
 
 @router.get("/users", response_model=List[UserResponse])
-async def admin_list_users(current_user: dict = Depends(require_role(["admin"]))):
-    """List all users (admin only)."""
-    users = await asyncio.to_thread(list_all_users)
+async def admin_list_users(
+    limit: int = 100,
+    offset: int = 0,
+    current_user: dict = Depends(require_role(["admin"])),
+):
+    """List users with pagination (admin only)."""
+    limit = min(limit, 200)
+    users = await asyncio.to_thread(list_all_users, limit, offset)
     return [UserResponse(**u) for u in users]
 
 
@@ -186,4 +238,5 @@ async def admin_update_user(
     if req.is_active is not None:
         await asyncio.to_thread(deactivate_user, user_id, req.is_active)
 
+    logger.info("admin_updated_user admin=%s target=%s", current_user["id"], user_id)
     return {"status": "ok", "message": "User updated"}

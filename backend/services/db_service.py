@@ -15,7 +15,6 @@ from models.db_models import SessionModel, SegmentModel, MovementModel, Learning
 # ─── Session CRUD ────────────────────────────────────────────────────────────
 
 def create_session_record(session_id: str, user_id: int = None) -> SessionModel:
-    """Insert a new session row when a session is created."""
     db = SessionLocal()
     try:
         row = SessionModel(id=session_id, user_id=user_id)
@@ -23,12 +22,14 @@ def create_session_record(session_id: str, user_id: int = None) -> SessionModel:
         db.commit()
         db.refresh(row)
         return row
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def update_session_video(session_id: str, video_filename: str, video_path: str, metadata: dict):
-    """Update session with video metadata after upload."""
     db = SessionLocal()
     try:
         row = db.query(SessionModel).filter(SessionModel.id == session_id).first()
@@ -44,12 +45,14 @@ def update_session_video(session_id: str, video_filename: str, video_path: str, 
         row.resolution = metadata.get("resolution")
         row.updated_at = datetime.utcnow()
         db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def update_session_complete(session_id: str, complete: bool = True):
-    """Mark session analysis as complete."""
     db = SessionLocal()
     try:
         row = db.query(SessionModel).filter(SessionModel.id == session_id).first()
@@ -57,12 +60,14 @@ def update_session_complete(session_id: str, complete: bool = True):
             row.analysis_complete = complete
             row.updated_at = datetime.utcnow()
             db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def update_session_annotated_path(session_id: str, annotated_video_path: str):
-    """Store the annotated video file path."""
     db = SessionLocal()
     try:
         row = db.query(SessionModel).filter(SessionModel.id == session_id).first()
@@ -70,12 +75,14 @@ def update_session_annotated_path(session_id: str, annotated_video_path: str):
             row.annotated_video_path = annotated_video_path
             row.updated_at = datetime.utcnow()
             db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def update_session_settings(session_id: str, settings: dict):
-    """Persist session settings as JSON."""
     db = SessionLocal()
     try:
         row = db.query(SessionModel).filter(SessionModel.id == session_id).first()
@@ -83,6 +90,19 @@ def update_session_settings(session_id: str, settings: dict):
             row.settings_json = json.dumps(settings)
             row.updated_at = datetime.utcnow()
             db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
+def get_session_owner(session_id: str) -> Optional[int]:
+    """Return the user_id that owns this session, or None if not found."""
+    db = SessionLocal()
+    try:
+        row = db.query(SessionModel.user_id).filter(SessionModel.id == session_id).first()
+        return row[0] if row else None
     finally:
         db.close()
 
@@ -90,10 +110,8 @@ def update_session_settings(session_id: str, settings: dict):
 # ─── Segments CRUD ───────────────────────────────────────────────────────────
 
 def save_segments(session_id: str, segments: list):
-    """Bulk insert detected motion segments."""
     db = SessionLocal()
     try:
-        # Remove old segments for this session first
         db.query(SegmentModel).filter(SegmentModel.session_id == session_id).delete()
         for seg in segments:
             d = seg.to_dict() if hasattr(seg, "to_dict") else seg
@@ -110,6 +128,9 @@ def save_segments(session_id: str, segments: list):
             )
             db.add(row)
         db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
@@ -117,7 +138,7 @@ def save_segments(session_id: str, segments: list):
 # ─── Movements CRUD ──────────────────────────────────────────────────────────
 
 def save_movements(session_id: str, movements: list):
-    """Bulk insert analyzed movements."""
+    """Bulk upsert analyzed movements (delete-then-insert within a transaction)."""
     db = SessionLocal()
     try:
         db.query(MovementModel).filter(MovementModel.session_id == session_id).delete()
@@ -140,12 +161,59 @@ def save_movements(session_id: str, movements: list):
             )
             db.add(row)
         db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
+def save_single_movement(session_id: str, movement) -> None:
+    """Persist a single movement (checkpoint after each AI analysis)."""
+    db = SessionLocal()
+    try:
+        d = movement.to_dict() if hasattr(movement, "to_dict") else movement
+        existing = (
+            db.query(MovementModel)
+            .filter(MovementModel.session_id == session_id, MovementModel.segment_id == d["segment_id"])
+            .first()
+        )
+        if existing:
+            existing.movement_description = d.get("movement_description", "")
+            existing.hand_usage = d.get("hand_usage", "")
+            existing.ai_suggestions_json = json.dumps(d.get("ai_suggestions", []))
+            existing.assigned_code = d.get("assigned_code")
+            existing.assigned_tmu = d.get("assigned_tmu", 0.0)
+            existing.confidence = d.get("confidence", 0.0)
+            existing.status = d.get("status", "pending")
+            existing.notes = d.get("notes", "")
+            existing.updated_at = datetime.utcnow()
+        else:
+            row = MovementModel(
+                session_id=session_id,
+                segment_id=d["segment_id"],
+                start_time=d["start_time"],
+                end_time=d["end_time"],
+                duration=d["duration"],
+                movement_description=d.get("movement_description", ""),
+                hand_usage=d.get("hand_usage", ""),
+                ai_suggestions_json=json.dumps(d.get("ai_suggestions", [])),
+                assigned_code=d.get("assigned_code"),
+                assigned_tmu=d.get("assigned_tmu", 0.0),
+                confidence=d.get("confidence", 0.0),
+                status=d.get("status", "pending"),
+                notes=d.get("notes", ""),
+            )
+            db.add(row)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def update_movement(session_id: str, segment_id: int, code: str, tmu: float, status: str):
-    """Update a single movement after user confirm/modify."""
     db = SessionLocal()
     try:
         row = (
@@ -159,6 +227,9 @@ def update_movement(session_id: str, segment_id: int, code: str, tmu: float, sta
             row.status = status
             row.updated_at = datetime.utcnow()
             db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
@@ -166,7 +237,6 @@ def update_movement(session_id: str, segment_id: int, code: str, tmu: float, sta
 # ─── Conversion: DB row → AnalyzedMovement dataclass ─────────────────────────
 
 def movement_model_to_dataclass(row: MovementModel):
-    """Convert a MovementModel ORM row to an AnalyzedMovement dataclass."""
     from core.gsd_matcher import AnalyzedMovement, ReviewStatus
 
     suggestions = []
@@ -193,7 +263,6 @@ def movement_model_to_dataclass(row: MovementModel):
 
 
 def segment_model_to_dataclass(row: SegmentModel):
-    """Convert a SegmentModel ORM row to a MotionSegment dataclass."""
     from core.motion_detector import MotionSegment
 
     return MotionSegment(
@@ -220,7 +289,6 @@ def save_learning_correction(
     video_name: str,
     feature_hash: str,
 ):
-    """Insert a single learning correction row."""
     db = SessionLocal()
     try:
         row = LearningCorrectionModel(
@@ -235,18 +303,19 @@ def save_learning_correction(
         )
         db.add(row)
         db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
 
 def get_all_corrections() -> list:
-    """Return all learning corrections as dicts."""
     db = SessionLocal()
     try:
         rows = db.query(LearningCorrectionModel).all()
-        results = []
-        for r in rows:
-            results.append({
+        return [
+            {
                 "ai_suggested_code": r.ai_suggested_code,
                 "ai_confidence": r.ai_confidence,
                 "correct_code": r.correct_code,
@@ -256,18 +325,21 @@ def get_all_corrections() -> list:
                 "video_name": r.video_name,
                 "feature_hash": r.feature_hash,
                 "timestamp": r.created_at.isoformat() if r.created_at else "",
-            })
-        return results
+            }
+            for r in rows
+        ]
     finally:
         db.close()
 
 
 def clear_all_corrections():
-    """Delete all learning correction rows."""
     db = SessionLocal()
     try:
         db.query(LearningCorrectionModel).delete()
         db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
@@ -275,7 +347,6 @@ def clear_all_corrections():
 # ─── History (list / load / delete past sessions) ────────────────────────────
 
 def list_sessions(user_id: int = None) -> list:
-    """Return summary of completed sessions. Filter by user_id if provided."""
     db = SessionLocal()
     try:
         query = db.query(SessionModel).filter(SessionModel.analysis_complete == True)
@@ -301,7 +372,6 @@ def list_sessions(user_id: int = None) -> list:
 
 
 def get_session_detail(session_id: str) -> Optional[dict]:
-    """Load full session data for restoring into memory."""
     db = SessionLocal()
     try:
         row = db.query(SessionModel).filter(SessionModel.id == session_id).first()
@@ -353,7 +423,6 @@ def get_session_detail(session_id: str) -> Optional[dict]:
 
 
 def delete_session_record(session_id: str) -> bool:
-    """Delete a session and all related data (cascade)."""
     db = SessionLocal()
     try:
         row = db.query(SessionModel).filter(SessionModel.id == session_id).first()
@@ -362,5 +431,8 @@ def delete_session_record(session_id: str) -> bool:
         db.delete(row)
         db.commit()
         return True
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()

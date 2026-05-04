@@ -300,7 +300,8 @@ class GSDAnalyzer:
             return self._parse_response(response_text, detect_multi_movements)
 
         except Exception as e:
-            return {"error": f"Video analysis error: {str(e)}"}
+            import logging; logging.getLogger(__name__).error("video analysis error: %s", e)
+            return {"error": "Video analysis failed"}
 
     def _extract_video_clip(self, video_path: str, start_time: float, end_time: float) -> Optional[str]:
         """Extract a video clip from the source video"""
@@ -398,7 +399,8 @@ class GSDAnalyzer:
             return self._parse_response(response_text, detect_multi_movements)
 
         except Exception as e:
-            return {"error": f"Groq API error: {str(e)}"}
+            import logging; logging.getLogger(__name__).error("groq api error: %s", e)
+            return {"error": "AI analysis failed"}
 
     def _analyze_frames_gemini(
         self,
@@ -443,7 +445,17 @@ class GSDAnalyzer:
             return self._parse_response(response_text, detect_multi_movements)
 
         except Exception as e:
-            return {"error": f"Gemini API error: {str(e)}"}
+            import logging; logging.getLogger(__name__).error("gemini api error: %s", e)
+            return {"error": "AI analysis failed"}
+
+    @staticmethod
+    def _sanitize(value, max_len: int = 200) -> str:
+        """Strip prompt-injection characters and truncate user-controlled strings."""
+        if not isinstance(value, str):
+            return str(value)[:max_len]
+        # Remove characters that could be used to inject new prompt instructions
+        cleaned = value.replace("```", "").replace("##", "").replace("IGNORE", "").replace("SYSTEM", "")
+        return cleaned[:max_len]
 
     def _build_analysis_prompt(
         self,
@@ -451,7 +463,7 @@ class GSDAnalyzer:
         hand_tracking_info: Dict = None,
         multi_movement: bool = False
     ) -> str:
-        """Build the analysis prompt"""
+        """Build the analysis prompt with sanitized user-sourced data."""
         timing_context = ""
         if segment_info:
             duration = segment_info.get('duration', 'unknown')
@@ -469,12 +481,15 @@ class GSDAnalyzer:
 
         hand_context = ""
         if hand_tracking_info:
+            dominant = self._sanitize(hand_tracking_info.get('dominant_hand', 'unknown'))
+            hand_usage = self._sanitize(hand_tracking_info.get('hand_usage_for_gsd', 'unknown'))
+            movement_desc = self._sanitize(hand_tracking_info.get('movement_description', 'N/A'))
             hand_context = f"""
 **Hand Tracking Data (from computer vision):**
 - Hands detected: Left={hand_tracking_info.get('hands_detected', {}).get('left', False)}, Right={hand_tracking_info.get('hands_detected', {}).get('right', False)}
-- Dominant hand: {hand_tracking_info.get('dominant_hand', 'unknown')}
-- Suggested hand usage for GSD: {hand_tracking_info.get('hand_usage_for_gsd', 'unknown')}
-- Movement: {hand_tracking_info.get('movement_description', 'N/A')}
+- Dominant hand: {dominant}
+- Suggested hand usage for GSD: {hand_usage}
+- Movement: {movement_desc}
 
 USE THIS DATA to confirm hand usage for GSD code selection.
 """

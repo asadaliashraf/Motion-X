@@ -103,6 +103,20 @@ class MovementModel(Base):
     )
 
 
+class RevokedTokenModel(Base):
+    __tablename__ = "revoked_tokens"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    jti: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    revoked_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+
+    __table_args__ = (
+        Index("ix_revoked_tokens_jti", "jti"),
+        Index("ix_revoked_tokens_expires", "expires_at"),
+    )
+
+
 class LearningCorrectionModel(Base):
     __tablename__ = "learning_corrections"
 

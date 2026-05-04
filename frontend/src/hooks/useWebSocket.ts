@@ -15,7 +15,8 @@ export function useAnalysisWebSocket() {
     if (!sessionId) return
 
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const ws = new WebSocket(`${protocol}//${window.location.host}/api/ws/${sessionId}`)
+    const token = localStorage.getItem('access_token') ?? ''
+    const ws = new WebSocket(`${protocol}//${window.location.host}/api/ws/${sessionId}?token=${encodeURIComponent(token)}`)
     wsRef.current = ws
 
     ws.onopen = () => {

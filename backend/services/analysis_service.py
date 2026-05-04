@@ -2,11 +2,14 @@
 Analysis service - orchestrates the video analysis pipeline as background tasks
 """
 import asyncio
+import logging
 import json
 from typing import Optional, Dict, Set
 from fastapi import WebSocket
 
 from services.session_manager import AnalysisSession, SessionManager
+
+logger = logging.getLogger(__name__)
 
 
 class AnalysisService:
@@ -28,16 +31,18 @@ class AnalysisService:
                 del self._websockets[session_id]
 
     async def _notify(self, session_id: str, data: dict):
-        """Send progress update to all connected WebSocket clients"""
-        ws_set = self._websockets.get(session_id, set())
+        """Send progress update to all connected WebSocket clients."""
+        # Iterate over a snapshot copy to avoid RuntimeError from concurrent
+        # connect/disconnect modifying the set while we iterate.
+        ws_snapshot = set(self._websockets.get(session_id, set()))
         dead = set()
-        for ws in ws_set:
+        for ws in ws_snapshot:
             try:
                 await ws.send_json(data)
             except Exception:
                 dead.add(ws)
-        for ws in dead:
-            ws_set.discard(ws)
+        if dead and session_id in self._websockets:
+            self._websockets[session_id] -= dead
 
     async def run_detection(self, session: AnalysisSession):
         """Run motion detection on uploaded video"""
@@ -69,16 +74,17 @@ class AnalysisService:
             try:
                 await asyncio.to_thread(save_segments, session.id, segments)
             except Exception as db_err:
-                print(f"[DB] Warning: could not persist segments: {db_err}")
+                logger.warning("could not persist segments: %s", db_err)
             await self._notify(session.id, {
                 "type": "complete",
                 "message": f"Detected {len(segments)} segments"
             })
             return segments
         except Exception as e:
+            logger.exception("detection failed session=%s", session.id)
             session.task_status = "error"
-            session.task_message = str(e)
-            await self._notify(session.id, {"type": "error", "message": str(e)})
+            session.task_message = "Motion detection failed"
+            await self._notify(session.id, {"type": "error", "message": "Motion detection failed"})
             raise
 
     async def run_analysis(self, session: AnalysisSession):
@@ -208,6 +214,15 @@ class AnalysisService:
                     )
                     movements.append(movement)
 
+                    # Checkpoint: persist each movement immediately so no
+                    # progress is lost if the AI call fails mid-way.
+                    from services.db_service import save_single_movement
+                    try:
+                        await asyncio.to_thread(save_single_movement, session.id, movement)
+                    except Exception as ckpt_err:
+                        import logging
+                        logging.getLogger(__name__).warning("checkpoint save failed: %s", ckpt_err)
+
             if hand_tracker:
                 hand_tracker.close()
 
@@ -222,7 +237,7 @@ class AnalysisService:
                 await asyncio.to_thread(save_movements, session.id, movements)
                 await asyncio.to_thread(update_session_complete, session.id, True)
             except Exception as db_err:
-                print(f"[DB] Warning: could not persist movements: {db_err}")
+                logger.warning("could not persist movements: %s", db_err)
 
             await self._notify(session.id, {
                 "type": "complete",
@@ -233,9 +248,10 @@ class AnalysisService:
             return movements
 
         except Exception as e:
+            logger.exception("analysis failed session=%s", session.id)
             session.task_status = "error"
-            session.task_message = str(e)
-            await self._notify(session.id, {"type": "error", "message": str(e)})
+            session.task_message = "Analysis failed"
+            await self._notify(session.id, {"type": "error", "message": "Analysis failed"})
             raise
 
     async def run_full_analysis(self, session: AnalysisSession):
@@ -380,7 +396,7 @@ class AnalysisService:
                 await asyncio.to_thread(save_movements, session.id, movements)
                 await asyncio.to_thread(update_session_complete, session.id, True)
             except Exception as db_err:
-                print(f"[DB] Warning: could not persist movements: {db_err}")
+                logger.warning("could not persist movements: %s", db_err)
 
             await self._notify(session.id, {
                 "type": "complete",
@@ -391,9 +407,10 @@ class AnalysisService:
             return movements
 
         except Exception as e:
+            logger.exception("full analysis failed session=%s", session.id)
             session.task_status = "error"
-            session.task_message = str(e)
-            await self._notify(session.id, {"type": "error", "message": str(e)})
+            session.task_message = "Full analysis failed"
+            await self._notify(session.id, {"type": "error", "message": "Full analysis failed"})
             raise
 
     async def generate_annotated_video(self, session: AnalysisSession, options: dict):
@@ -423,11 +440,12 @@ class AnalysisService:
             try:
                 await asyncio.to_thread(update_session_annotated_path, session.id, path)
             except Exception as db_err:
-                print(f"[DB] Warning: could not persist annotated path: {db_err}")
+                logger.warning("could not persist annotated path: %s", db_err)
             await self._notify(session.id, {"type": "complete", "message": "Annotated video ready"})
             return path
         except Exception as e:
+            logger.exception("annotated video generation failed session=%s", session.id)
             session.task_status = "error"
-            session.task_message = str(e)
-            await self._notify(session.id, {"type": "error", "message": str(e)})
+            session.task_message = "Video generation failed"
+            await self._notify(session.id, {"type": "error", "message": "Video generation failed"})
             raise

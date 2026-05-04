@@ -20,6 +20,17 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// Shared refresh promise — prevents multiple concurrent 401s from each
+// triggering their own refresh call (race condition / token rotation conflict).
+let _refreshPromise: Promise<string> | null = null
+
+function _clearAuth() {
+  localStorage.removeItem('access_token')
+  localStorage.removeItem('refresh_token')
+  localStorage.removeItem('user')
+  window.location.reload()
+}
+
 // Response interceptor: auto-refresh on 401
 api.interceptors.response.use(
   (response) => response,
@@ -28,21 +39,32 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true
       const refreshToken = localStorage.getItem('refresh_token')
-      if (refreshToken) {
-        try {
-          const { data } = await axios.post('/api/auth/refresh', { refresh_token: refreshToken })
-          localStorage.setItem('access_token', data.access_token)
-          localStorage.setItem('refresh_token', data.refresh_token)
-          localStorage.setItem('user', JSON.stringify(data.user))
-          originalRequest.headers.Authorization = `Bearer ${data.access_token}`
-          return api(originalRequest)
-        } catch {
-          localStorage.removeItem('access_token')
-          localStorage.removeItem('refresh_token')
-          localStorage.removeItem('user')
-          window.location.reload()
-          return Promise.reject(error)
+      if (!refreshToken) {
+        _clearAuth()
+        return Promise.reject(error)
+      }
+
+      try {
+        if (!_refreshPromise) {
+          _refreshPromise = axios
+            .post('/api/auth/refresh', { refresh_token: refreshToken })
+            .then(({ data }) => {
+              localStorage.setItem('access_token', data.access_token)
+              localStorage.setItem('refresh_token', data.refresh_token)
+              localStorage.setItem('user', JSON.stringify(data.user))
+              return data.access_token as string
+            })
+            .finally(() => {
+              _refreshPromise = null
+            })
         }
+
+        const newToken = await _refreshPromise
+        originalRequest.headers.Authorization = `Bearer ${newToken}`
+        return api(originalRequest)
+      } catch {
+        _clearAuth()
+        return Promise.reject(error)
       }
     }
     return Promise.reject(error)

@@ -44,19 +44,23 @@ def ensure_database_exists():
 engine = create_engine(
     config.DATABASE_URL,
     echo=False,
-    pool_size=5,
-    max_overflow=10,
+    pool_size=20,
+    max_overflow=30,
     pool_pre_ping=True,
+    pool_timeout=30,
 )
 
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
 
 def get_db():
-    """Yield a DB session, auto-close on exit."""
+    """Yield a DB session, rollback on error, close on exit."""
     db = SessionLocal()
     try:
         yield db
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
