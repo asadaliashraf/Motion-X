@@ -4,8 +4,12 @@ Authentication endpoints - register, login, refresh, logout, profile, admin user
 import asyncio
 import logging
 from datetime import datetime, timedelta
-from fastapi import APIRouter, HTTPException, Depends, Request
+from fastapi import APIRouter, HTTPException, Depends, Request, Response
 from typing import List
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+
+limiter = Limiter(key_func=get_remote_address)
 
 from models.schemas import (
     RegisterRequest, LoginRequest, TokenResponse, RefreshRequest,
@@ -26,6 +30,35 @@ import config
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
+_SECURE_COOKIE = False  # Set True when running behind HTTPS in production
+
+
+def _set_auth_cookies(response: Response, access_token: str, refresh_token: str) -> None:
+    """Write tokens as HttpOnly cookies — not accessible by JavaScript."""
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=_SECURE_COOKIE,
+        samesite="lax",
+        max_age=config.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        path="/",
+    )
+    response.set_cookie(
+        key="refresh_token",
+        value=refresh_token,
+        httponly=True,
+        secure=_SECURE_COOKIE,
+        samesite="lax",
+        max_age=config.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
+        path="/api/auth/refresh",
+    )
+
+
+def _clear_auth_cookies(response: Response) -> None:
+    response.delete_cookie("access_token", path="/")
+    response.delete_cookie("refresh_token", path="/api/auth/refresh")
+
 
 def _user_response(user) -> UserResponse:
     return UserResponse(
@@ -39,9 +72,9 @@ def _user_response(user) -> UserResponse:
 
 
 @router.post("/register", response_model=TokenResponse)
-async def register(request: Request, req: RegisterRequest):
+@limiter.limit("5/minute")
+async def register(request: Request, response: Response, req: RegisterRequest):
     """Register a new user. First user automatically becomes admin."""
-    # Password complexity check
     try:
         validate_password_strength(req.password)
     except ValueError as e:
@@ -60,6 +93,7 @@ async def register(request: Request, req: RegisterRequest):
 
     access_token = create_access_token(user.id, user.role)
     refresh_token = create_refresh_token(user.id)
+    _set_auth_cookies(response, access_token, refresh_token)
     logger.info("user_registered user_id=%s role=%s ip=%s", user.id, user.role, request.client.host)
 
     return TokenResponse(
@@ -70,10 +104,10 @@ async def register(request: Request, req: RegisterRequest):
 
 
 @router.post("/login", response_model=TokenResponse)
-async def login(request: Request, req: LoginRequest):
+@limiter.limit("10/minute")
+async def login(request: Request, response: Response, req: LoginRequest):
     """Authenticate with email and password."""
     user = await asyncio.to_thread(get_user_by_email, req.email.lower().strip())
-    # Constant-time path: always run verify even on missing user to prevent timing attacks
     dummy_hash = "$2b$12$KIXBp.kCqzK5jWLHHTy3QeXFsPFv7b0G84n.f9pXVZ0PV1mTX.6Km"
     pwd_ok = verify_password(req.password, user.password_hash if user else dummy_hash)
 
@@ -85,6 +119,7 @@ async def login(request: Request, req: LoginRequest):
 
     access_token = create_access_token(user.id, user.role)
     refresh_token = create_refresh_token(user.id)
+    _set_auth_cookies(response, access_token, refresh_token)
     logger.info("login_success user_id=%s ip=%s", user.id, request.client.host)
 
     return TokenResponse(
@@ -95,19 +130,21 @@ async def login(request: Request, req: LoginRequest):
 
 
 @router.post("/logout")
-async def logout(current_user: dict = Depends(get_current_user)):
-    """Revoke the current access token immediately."""
+async def logout(response: Response, current_user: dict = Depends(get_current_user)):
+    """Revoke the current access token and clear auth cookies."""
     jti = current_user.get("jti")
     if jti:
         expires_at = datetime.utcnow() + timedelta(minutes=config.ACCESS_TOKEN_EXPIRE_MINUTES)
         await asyncio.to_thread(revoke_token, jti, expires_at)
         await asyncio.to_thread(purge_expired_revoked_tokens)
+    _clear_auth_cookies(response)
     logger.info("logout user_id=%s", current_user["id"])
     return {"status": "ok", "message": "Logged out"}
 
 
 @router.post("/refresh", response_model=TokenResponse)
-async def refresh(req: RefreshRequest):
+@limiter.limit("20/minute")
+async def refresh(request: Request, response: Response, req: RefreshRequest):
     """Get a new access token using a refresh token."""
     payload = decode_token(req.refresh_token)
     if payload.get("type") != "refresh":
@@ -132,6 +169,7 @@ async def refresh(req: RefreshRequest):
 
     access_token = create_access_token(user.id, user.role)
     new_refresh_token = create_refresh_token(user.id)
+    _set_auth_cookies(response, access_token, new_refresh_token)
 
     return TokenResponse(
         access_token=access_token,

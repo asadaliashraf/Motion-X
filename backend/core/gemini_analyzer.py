@@ -241,7 +241,7 @@ class GSDAnalyzer:
 
             cap.release()
         except Exception as e:
-            print(f"Error extracting frames: {e}")
+            import logging; logging.getLogger(__name__).warning("frame extraction error: %s", e)
 
         return frames_b64
 
@@ -409,25 +409,36 @@ class GSDAnalyzer:
         hand_tracking_info: Dict = None,
         detect_multi_movements: bool = False
     ) -> Dict:
-        """Analyze frames using Gemini"""
+        """Analyze frames using Gemini — decode one frame at a time to minimise peak RAM."""
         import google.generativeai as genai
+        import logging
+        _log = logging.getLogger(__name__)
 
         try:
             prompt = self._build_analysis_prompt(segment_info, hand_tracking_info, detect_multi_movements)
 
-            images = []
+            # Build content list without keeping all decoded bytes alive simultaneously.
+            # Each iteration: bytes → PIL Image → append to content → bytes discarded.
+            content: list = []
             for b64_data in frames_base64[:8]:
+                buf = None
                 try:
-                    image_data = base64.b64decode(b64_data)
-                    image = Image.open(io.BytesIO(image_data))
-                    images.append(image)
-                except Exception as e:
-                    print(f"Error decoding image: {e}")
+                    raw = base64.b64decode(b64_data)
+                    buf = io.BytesIO(raw)
+                    del raw                         # free raw bytes immediately
+                    img = Image.open(buf)
+                    img.load()                      # force pixel decode before buf is closed
+                    content.append(img)
+                except Exception as decode_err:
+                    _log.warning("frame decode error: %s", decode_err)
+                finally:
+                    if buf:
+                        buf.close()
 
-            if not images:
+            if not content:
                 return {"error": "Could not decode any images"}
 
-            content = images + [prompt]
+            content.append(prompt)
 
             response = self.model.generate_content(
                 content,
@@ -437,10 +448,15 @@ class GSDAnalyzer:
                 )
             )
 
-            # Handle empty or blocked responses
+            # Explicitly release PIL images after the API call
+            for item in content:
+                if isinstance(item, Image.Image):
+                    item.close()
+            content.clear()
+
             response_text = self._extract_response_text(response)
             if not response_text:
-                return {"error": "Empty response from Gemini API (model may have been blocked or ran out of tokens)"}
+                return {"error": "Empty response from Gemini API"}
 
             return self._parse_response(response_text, detect_multi_movements)
 

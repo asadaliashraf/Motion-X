@@ -1,6 +1,7 @@
 """
 In-memory session manager with optional Redis index for multi-worker deployments.
 """
+import asyncio
 import uuid
 import os
 import threading
@@ -48,6 +49,9 @@ class AnalysisSession:
         self.task_current: int = 0
         self.task_total: int = 0
         self.task_message: str = ""
+
+        # Cancellation: set this event to abort a running analysis
+        self.cancel_event: asyncio.Event = asyncio.Event()
 
 
 class SessionManager:

@@ -66,3 +66,6 @@ REFRESH_TOKEN_EXPIRE_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7"))
 
 # Redis (for session store and Celery broker)
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+
+# Per-user daily AI API call quota (set to 0 to disable)
+API_DAILY_QUOTA = int(os.getenv("API_DAILY_QUOTA", "100"))

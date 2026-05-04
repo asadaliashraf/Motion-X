@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timedelta
 from typing import Optional
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
 import bcrypt
@@ -18,6 +18,10 @@ from database import SessionLocal
 from models.db_models import UserModel, RevokedTokenModel
 
 bearer_scheme = HTTPBearer(auto_error=False)
+
+# Cookie names
+ACCESS_COOKIE = "access_token"
+REFRESH_COOKIE = "refresh_token"
 
 _PASSWORD_PATTERN = re.compile(r'^(?=.*[A-Za-z])(?=.*\d).{8,}$')
 
@@ -269,16 +273,24 @@ def update_user_password(user_id: int, new_password_hash: str) -> bool:
 # ─── FastAPI Dependencies ─────────────────────────────────────────────────────
 
 async def get_current_user(
+    request: Request = None,
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
 ) -> dict:
-    if not credentials:
+    # Prefer Authorization header; fall back to HttpOnly cookie
+    token: Optional[str] = None
+    if credentials:
+        token = credentials.credentials
+    elif request is not None:
+        token = request.cookies.get(ACCESS_COOKIE)
+
+    if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    payload = decode_token(credentials.credentials)
+    payload = decode_token(token)
 
     if payload.get("type") != "access":
         raise HTTPException(status_code=401, detail="Invalid token type")

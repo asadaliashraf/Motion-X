@@ -148,21 +148,26 @@ class AnalysisService:
                     step = max(1, len(segment_frames) // 6)
                     sample_frames = segment_frames[::step][:8]
                     frames_b64 = [frame_to_base64(f) for f in sample_frames]
+                    del sample_frames               # free numpy arrays immediately
                     result = analyzer.analyze_frames(
                         frames_b64, segment_info,
                         hand_tracking_info=hand_tracking_info,
                         detect_multi_movements=detect_multi
                     )
+                    del frames_b64                  # free base64 strings after API call
             else:
                 segment_frames = vp.extract_segment(segment.start_frame, segment.end_frame)
                 step = max(1, len(segment_frames) // 6)
                 sample_frames = segment_frames[::step][:8]
+                del segment_frames                  # free full frame list, keep only samples
                 frames_b64 = [frame_to_base64(f) for f in sample_frames]
+                del sample_frames
                 result = analyzer.analyze_frames(
                     frames_b64, segment_info,
                     hand_tracking_info=hand_tracking_info,
                     detect_multi_movements=detect_multi
                 )
+                del frames_b64
 
             # Learning system boost
             if use_learning and learning and 'suggested_codes' in result:
@@ -220,8 +225,16 @@ class AnalysisService:
                     try:
                         await asyncio.to_thread(save_single_movement, session.id, movement)
                     except Exception as ckpt_err:
-                        import logging
-                        logging.getLogger(__name__).warning("checkpoint save failed: %s", ckpt_err)
+                        logger.warning("checkpoint save failed: %s", ckpt_err)
+
+                    # Cancellation check — user disconnected or requested cancel
+                    if session.cancel_event.is_set():
+                        logger.info("analysis cancelled by client session=%s after %d/%d segments",
+                                    session.id, i + 1, len(segments))
+                        session.task_status = "error"
+                        session.task_message = "Analysis cancelled"
+                        await self._notify(session.id, {"type": "error", "message": "Analysis cancelled"})
+                        return movements
 
             if hand_tracker:
                 hand_tracker.close()

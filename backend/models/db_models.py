@@ -103,6 +103,21 @@ class MovementModel(Base):
     )
 
 
+class ApiUsageModel(Base):
+    """Tracks daily AI API calls per user to prevent Financial DoS."""
+    __tablename__ = "api_usage"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    date: Mapped[str] = mapped_column(String(10), nullable=False)   # YYYY-MM-DD
+    call_count: Mapped[int] = mapped_column(Integer, default=0)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        Index("ix_api_usage_user_date", "user_id", "date", unique=True),
+    )
+
+
 class RevokedTokenModel(Base):
     __tablename__ = "revoked_tokens"
 

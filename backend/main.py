@@ -18,6 +18,11 @@ from fastapi.staticfiles import StaticFiles
 import config
 from services.session_manager import SessionManager
 from services.analysis_service import AnalysisService
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+
+limiter = Limiter(key_func=get_remote_address)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -53,6 +58,9 @@ app = FastAPI(
     description="AI-powered analysis of sock packing operations using GSD motion codes",
     lifespan=lifespan,
 )
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.add_middleware(
     CORSMiddleware,
@@ -143,8 +151,15 @@ async def websocket_endpoint(
             data = await websocket.receive_text()
             if data == "ping":
                 await websocket.send_json({"type": "pong"})
+            elif data == "cancel":
+                session.cancel_event.set()
+                logger.info("cancel requested session=%s user=%s", session_id, ws_user_id)
     except WebSocketDisconnect:
-        pass
+        # If analysis is still running when the client disconnects, cancel it
+        # to prevent zombie tasks burning CPU and API credits indefinitely.
+        if session.task_status == "running":
+            session.cancel_event.set()
+            logger.info("ws_disconnect triggered cancel session=%s user=%s", session_id, ws_user_id)
     finally:
         analysis_service.unregister_websocket(session_id, websocket)
         logger.info("ws_disconnected session=%s user=%s", session_id, ws_user_id)
